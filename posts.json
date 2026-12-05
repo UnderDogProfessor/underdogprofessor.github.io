@@ -1,0 +1,29 @@
+{
+  "posts": [
+    {
+      "date": "2026.12",
+      "title": "The fix for 1.9.4 is 1.9.3",
+      "url": "https://cyberneticsintern.com/blog/acronis-cpanel-cve-2026-87887-no-fix-for-1-9-4/"
+    },
+    {
+      "date": "2026.12",
+      "title": "The reel got the deadline right and everything else wrong",
+      "url": "https://cyberneticsintern.com/blog/riemann-proof-rsa-2048-p256-falls-first/"
+    },
+    {
+      "date": "2026.12",
+      "title": "It tried 2,250 tenants. It landed about 162.",
+      "url": "https://cyberneticsintern.com/blog/artex-agentic-framework-complete-guide/"
+    },
+    {
+      "date": "2026.11",
+      "title": "Nobody broke RSA-2048. They broke HAWK in July.",
+      "url": "https://cyberneticsintern.com/blog/rsa-2048-rumor-hawk-withdrawn-ai-cryptanalysis/"
+    },
+    {
+      "date": "2026.11",
+      "title": "Stealing the code was the small half",
+      "url": "https://cyberneticsintern.com/blog/1password-github-account-push-to-production/"
+    }
+  ]
+}
