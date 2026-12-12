@@ -1,0 +1,29 @@
+{
+  "posts": [
+    {
+      "date": "2026.12",
+      "title": "CVE-2026-105519: the out-of-band IIS update still does not carry the .NET fix",
+      "url": "https://cyberneticsintern.com/blog/cve-2026-105519-out-of-band-iis-update-two-patches/"
+    },
+    {
+      "date": "2026.12",
+      "title": "NemesIIS is not an IIS bug, and that decides which update you need",
+      "url": "https://cyberneticsintern.com/blog/nemesiis-cve-2026-142748-dotnet-not-iis/"
+    },
+    {
+      "date": "2026.12",
+      "title": "Azure API Management CVE-2026-139934: a KEV entry with nothing to patch",
+      "url": "https://cyberneticsintern.com/blog/azure-api-management-cve-2026-139934-nothing-to-patch/"
+    },
+    {
+      "date": "2026.12",
+      "title": "The fix for 1.9.4 is 1.9.3",
+      "url": "https://cyberneticsintern.com/blog/acronis-cpanel-cve-2026-87887-no-fix-for-1-9-4/"
+    },
+    {
+      "date": "2026.12",
+      "title": "The reel got the deadline right and everything else wrong",
+      "url": "https://cyberneticsintern.com/blog/riemann-proof-rsa-2048-p256-falls-first/"
+    }
+  ]
+}
