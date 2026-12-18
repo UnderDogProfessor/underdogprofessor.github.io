@@ -1,0 +1,343 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-b5rvqjkb><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>It tried 2,250 tenants. It landed about 162. | Cybernetic Intern</title><meta name="description" content="A complete guide to ARTEX, the agentic attack framework the FBI issued a FLASH on. It sprayed 2,250 tenants, landed roughly 162, and lost to ordinary controls."><meta name="author" content="Shreyas Lipare"><link rel="canonical" href="https://cyberneticsintern.com/blog/artex-agentic-framework-complete-guide/"><meta property="og:type" content="article"><meta property="og:title" content="It tried 2,250 tenants. It landed about 162. | Cybernetic Intern"><meta property="og:description" content="A complete guide to ARTEX, the agentic attack framework the FBI issued a FLASH on. It sprayed 2,250 tenants, landed roughly 162, and lost to ordinary controls."><meta property="og:url" content="https://cyberneticsintern.com/blog/artex-agentic-framework-complete-guide/"><meta property="og:site_name" content="Cybernetic Intern"><meta property="og:image" content="https://cyberneticsintern.com/og/artex-agentic-framework-complete-guide.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="It tried 2,250 tenants. It landed about 162."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://cyberneticsintern.com/og/artex-agentic-framework-complete-guide.png"><meta property="article:published_time" content="2026-12-01T00:00:00.000Z"><meta name="theme-color" content="#06070a"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;: &quot;4486d41118e94aaf90ff3d30129572d4&quot;}"></script><link rel="alternate" type="application/rss+xml" title="Cybernetic Intern" href="/blog/rss.xml"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"It tried 2,250 tenants. It landed about 162.","description":"A complete guide to ARTEX, the agentic attack framework the FBI issued a FLASH on. It sprayed 2,250 tenants, landed roughly 162, and lost to ordinary controls.","datePublished":"2026-12-01T00:00:00.000Z","author":{"@type":"Person","name":"Shreyas Lipare","url":"https://cyberneticsintern.com","jobTitle":"Concierge Security Engineer 2, Arctic Wolf"},"publisher":{"@type":"Organization","name":"Cybernetic Intern","url":"https://cyberneticsintern.com"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://cyberneticsintern.com/blog/artex-agentic-framework-complete-guide/"},"keywords":"ARTEX framework, agentic AI attack framework, FBI FLASH ARTEX, Storm-0940 ConnectWise, autonomous penetration testing framework, ARTEX detection, LLM egress monitoring","citation":[{"@type":"CreativeWork","name":"Threat Overview of ARTEX Autonomous Penetration Testing Framework (FLASH-20261113-001)","url":"https://www.ic3.gov/CSA/2026/261113.pdf"},{"@type":"CreativeWork","name":"From Penetration Testing to Cyber Threat: Beware of ARTEX","url":"https://cert.europa.eu/blog/from-penetration-testing-to-cyber-threat-beware-of-artex"},{"@type":"CreativeWork","name":"AI-driven, large-scale nation-state campaign using ARTEX enables supply chain compromise","url":"https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/"},{"@type":"CreativeWork","name":"What defenders need to know about ARTEX, the agentic AI framework threat actors abuse","url":"https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/"},{"@type":"CreativeWork","name":"ARTEX and Friends: Enter Agentic Offensive Frameworks","url":"https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks"},{"@type":"CreativeWork","name":"ARTEX: Agentic Asbestos","url":"https://censys.com/blog/artex-agentic-asbestos/"},{"@type":"CreativeWork","name":"Inside a Global AI-Assisted Hacking Campaign","url":"https://www.zscaler.com/blogs/security-research/inside-global-ai-assisted-hacking-campaign"},{"@type":"CreativeWork","name":"FBI warns ARTEX AI hacking tool is powering global cyberattacks","url":"https://www.bleepingcomputer.com/news/security/fbi-warns-artex-ai-hacking-tool-is-powering-global-cyberattacks/"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is ARTEX malware? Will my EDR block it?","acceptedAnswer":{"@type":"Answer","text":"ARTEX is not an implant and it does not usually run on your network. It runs on the operator's server and reaches you over the network like any other scanner, so there is nothing on your endpoints to detect until an agent has already landed. What your endpoint tooling catches is the second half: a web server process spawning a shell, a web shell appearing in an upload directory, rapid reads of configuration files and private keys. Microsoft Defender Antivirus does carry a behavioral detection named Behavior:Win64/ArtexAI, but treating ARTEX as a signature problem is the wrong model. It is an orchestrator for tools you already detect."}},{"@type":"Question","name":"We are not a bank or a defense contractor. Does this apply to us?","acceptedAnswer":{"@type":"Answer","text":"The FBI's own framing is about what gets overlooked rather than what is valuable. The systems named are partner and supplier portals, mobile backends, employee applications, sales-support systems, legacy services, third-party integrations, and applications built by one business unit that security never inventoried. Those exist in organizations of every size, and an agent with no hourly rate will test all of them. South Korean police arrested seven suspects over attacks on more than 90 organizations that included hospitals and schools."}},{"@type":"Question","name":"Should we block api.anthropic.com, api.deepseek.com and the other model endpoints?","acceptedAnswer":{"@type":"Answer","text":"As a standalone control, no, and the reason is in the advisory's own evidence. The ARTEX deployment Zscaler recovered was configured to point at a reseller gateway rather than a provider endpoint, and Censys found 43 exposed ARTEX hosts running self-hosted gateway or reseller software. Microsoft states plainly that ARTEX activity is not necessarily visible in any single provider's telemetry. The control that actually holds is default-deny outbound from your servers, where you allow the destinations each server needs and alert on everything else. That catches inference traffic, tool downloads and webhook exfiltration with one policy instead of a domain list you have to maintain."}},{"@type":"Question","name":"Does ARTEX find vulnerabilities nobody knows about?","acceptedAnswer":{"@type":"Answer","text":"There is no public evidence of that. Microsoft says it introduces no new attack techniques and runs common pre-existing penetration testing tools. Every capability in the FBI's table is a known class: SQL injection, server-side template injection, XXE, file upload flaws, IDOR, authentication bypass, Kerberoasting, DCSync. What changes is that low-severity findings you deferred because chaining them was not worth a human tester's afternoon now get chained in seconds. CERT-EU draws the only conclusion that follows, which is to keep non-severe findings in the remediation cycle."}},{"@type":"Question","name":"How much time do we actually have once this starts?","acceptedAnswer":{"@type":"Answer","text":"Less than the alert pipeline assumes. Microsoft recorded multiple intrusions where privileged access came under three hours after initial targeting, and in one case an agent went from finding a secret in a public repository to reading an Azure Key Vault in five minutes. Google's incident responders timed individual execution bursts at 2 to 25 seconds, with 27 distinct events inside 23 seconds in one case. The activity is loud enough to alert. The question your tabletop should answer is who can isolate a host at 2am without waking anyone up."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://cyberneticsintern.com"},{"@type":"ListItem","position":2,"name":"Cybernetic Intern","item":"https://cyberneticsintern.com/blog/"},{"@type":"ListItem","position":3,"name":"It tried 2,250 tenants. It landed about 162.","item":"https://cyberneticsintern.com/blog/artex-agentic-framework-complete-guide/"}]}</script><link rel="stylesheet" href="/_astro/BlogBase.DzFyZwuC.css"><link rel="stylesheet" href="/_astro/_..DGhy-PkZ.css"></head><body data-astro-cid-b5rvqjkb><a class="skip" href="#main" data-astro-cid-b5rvqjkb>SKIP TO CONTENT</a><header class="bar" data-astro-cid-b5rvqjkb><div class="page inner" data-astro-cid-b5rvqjkb><a class="mono home" href="/" data-astro-cid-b5rvqjkb>← CYBERNETICSINTERN.COM</a><a class="mono brand" href="/blog/" data-astro-cid-b5rvqjkb>CYBERNETIC INTERN</a></div></header><main id="main" data-astro-cid-b5rvqjkb><article class="page" data-astro-cid-jo55ryrt><header class="head" data-astro-cid-jo55ryrt><div class="meta mono" data-astro-cid-jo55ryrt><span class="tag" data-astro-cid-jo55ryrt>AI security</span><span class="sep" aria-hidden="true" data-astro-cid-jo55ryrt>/</span><span data-astro-cid-jo55ryrt>Pillar guide</span><span class="sep" aria-hidden="true" data-astro-cid-jo55ryrt>/</span><time datetime="2026-12-01T00:00:00.000Z" data-astro-cid-jo55ryrt>December 1, 2026</time></div><h1 data-astro-cid-jo55ryrt>It tried 2,250 tenants. It landed about 162.</h1><p class="standfirst" data-astro-cid-jo55ryrt>A complete guide to ARTEX, the agentic attack framework the FBI issued a FLASH on. It sprayed 2,250 tenants, landed roughly 162, and lost to ordinary controls.</p><div class="byline" data-astro-cid-jo55ryrt><div class="mono who" data-astro-cid-jo55ryrt>SHREYAS LIPARE · GCIH · CEH MASTER</div><p class="mono for" data-astro-cid-jo55ryrt>Defenders who need to know what ARTEX actually changes about their threat model, and anyone running internet-facing applications, a Microsoft 365 tenant, or a vendor integration with standing consent.</p></div></header><div class="prose" data-astro-cid-jo55ryrt><p><span class="cite-run">Between October 10 and 14, 2026, one address threw more than 151,000 password
+attempts at 327 accounts across eight organizations. Activity peaked on October
+11 at 2,900 failures per minute. Account lockouts made up nearly 98% of it.
+Nothing succeeded. No token was issued, no directory was read, no sign-in
+landed <a href="#ref-3" class="citation" aria-label="Reference 3">[3]</a>.</span></p>
+<p><span class="cite-run">That was ARTEX, the agentic attack framework the FBI issued a FLASH alert about
+on November 13, 2026 <a href="#ref-1" class="citation" aria-label="Reference 1">[1]</a>. Four days later the same actor, running the same
+framework, authenticated to more than 2,250 Microsoft 365 tenants without
+guessing a single password, because by then it was holding a backup vendor’s
+application credential instead <a href="#ref-3" class="citation" aria-label="Reference 3">[3]</a>.</span></p>
+<p>Both halves of that deserve attention. A framework described everywhere as a
+step change in offensive capability spent four days being comprehensively wrong,
+then won at scale the moment it was handed something that worked. That is the
+shape of every ARTEX campaign in the public record so far, and it is the shape
+your defenses have to be built for.</p>
+<h2 id="the-core-issue-what-artex-actually-is">The core issue: what ARTEX actually is</h2>
+<p><span class="cite-run">ARTEX is an autonomous penetration testing framework. A Go backend runs an
+embedded Next.js web console on top of a PostgreSQL database, and the whole
+thing orchestrates a set of large language model agents that take an objective
+written in plain language and work toward it with real tools <a href="#ref-1" class="citation" aria-label="Reference 1">[1]</a><a href="#ref-4" class="citation" aria-label="Reference 4">[4]</a><a href="#ref-6" class="citation" aria-label="Reference 6">[6]</a>.</span></p>
+<p><span class="cite-run">The operator defines a task: a scope, test accounts, and a goal. The default
+example in the interface is a prompt to gain admin panel access or server
+privileges <a href="#ref-6" class="citation" aria-label="Reference 6">[6]</a>. A planner agent breaks that into short directions called
+intents. Worker agents claim an intent, carry it out in a real shell, and write
+whatever they learned back into a graph. Each write wakes the planner, which
+decides what to do next. The loop runs until the goal is met or the task hits
+its time or step limit, at which point a reporter agent documents each
+confirmed finding with reproduction steps <a href="#ref-4" class="citation" aria-label="Reference 4">[4]</a><a href="#ref-6" class="citation" aria-label="Reference 6">[6]</a>.</span></p>
+<p><span class="cite-run">ARTEX tracks two graphs, which is the part worth understanding. One is an asset
+graph of what the target looks like. The other is an exploration graph of how
+much of it has been tested <a href="#ref-6" class="citation" aria-label="Reference 6">[6]</a>. That second graph is why the framework does not
+lose its place, does not retest what it already covered, and does not get tired
+of the fourteenth parameter on the ninth endpoint.</span></p>
+<p><span class="cite-run">It ships with ordinary tools: nmap, netcat, curl, wget, dig, whois, git,
+ripgrep, jq, python3, node, and a Playwright and Chromium browser stack.
+Operators commonly bolt on sqlmap, hydra, nuclei, nikto, gobuster, ffuf,
+Metasploit, John the Ripper and hashcat <a href="#ref-4" class="citation" aria-label="Reference 4">[4]</a>. None of that is new. Censys notes
+the lineage that explains why it works: ARTEX’s author also wrote ScopeSentry,
+a widely used Chinese asset discovery and vulnerability scanning platform, and
+ARTEX syncs its domains, subdomains, IPs, ports and endpoints straight into the
+agent’s asset graph <a href="#ref-6" class="citation" aria-label="Reference 6">[6]</a>. It is an agent layer on a mature recon engine.</span></p>
+<p>Three design facts matter more than the feature list.</p>
+<p><strong>It has no model of its own.</strong><span class="cite-run"> ARTEX integrates with external providers and
+the operator supplies whatever model they like, including frontier models,
+open-weight models, and models that have been modified to strip their
+guardrails <a href="#ref-1" class="citation" aria-label="Reference 1">[1]</a><a href="#ref-2" class="citation" aria-label="Reference 2">[2]</a><a href="#ref-4" class="citation" aria-label="Reference 4">[4]</a>. An optional pool function switches to a different model
+when one is rate limited, out of quota or erroring, with a configurable
+priority order, so a long campaign survives losing a provider <a href="#ref-4" class="citation" aria-label="Reference 4">[4]</a>. Microsoft
+draws the consequence out loud: ARTEX activity is not necessarily constrained
+by any single provider’s safety controls, nor visible in any single provider’s
+telemetry <a href="#ref-4" class="citation" aria-label="Reference 4">[4]</a>.</span></p>
+<p><strong>Its scope limits are advisory.</strong><span class="cite-run"> CERT-EU’s write-up contains the sharpest
+sentence anyone has published about this tool. The framework relies on
+configurable rules and on the model itself to respect scope and avoid
+destructive actions, and there is no hard technical enforcement <a href="#ref-2" class="citation" aria-label="Reference 2">[2]</a>. The thing
+keeping an autonomous agent inside the engagement boundary is a prompt.</span></p>
+<p><strong>It makes no attempt to hide.</strong><span class="cite-run"> By default ARTEX takes no measures to
+obfuscate its activity <a href="#ref-4" class="citation" aria-label="Reference 4">[4]</a>. Google’s incident responders put it more bluntly
+after watching it work: compared with a competent human operator, it achieved
+code execution in a far more forensically noisy way, through rapid iterative
+trial and error <a href="#ref-5" class="citation" aria-label="Reference 5">[5]</a>.</span></p>
+<p><span class="cite-run">The project was published on GitHub as Autumn-27/ARTEX on July 26, 2026 under
+AGPL-3.0 and reached an estimated 1,500 to 2,000 stars within ten weeks <a href="#ref-6" class="citation" aria-label="Reference 6">[6]</a>. On
+October 8, the day after CrowdStrike published the first report of malicious
+use, the author posted a statement denying involvement, said the tool was meant
+for testing inside authorized scopes, and took the repository down <a href="#ref-1" class="citation" aria-label="Reference 1">[1]</a><a href="#ref-6" class="citation" aria-label="Reference 6">[6]</a>. It
+did not matter. Forks, archived copies, translations and rebrands such as
+ScopeWeaver kept circulating, and in November the China-based security company
+ThreatBook claimed ownership and began selling commercial access as ARTEX Pro
+<a href="#ref-4" class="citation" aria-label="Reference 4">[4]</a><a href="#ref-6" class="citation" aria-label="Reference 6">[6]</a>.</span></p>
+<h2 id="why-this-matters">Why this matters</h2>
+<p><span class="cite-run">Start with who is using it. Microsoft has observed both state-sponsored and
+financially motivated actors integrating ARTEX into their tooling, naming
+Storm-0940, Storm-3358, Onyx Sleet, Pearl Sleet, Crystal Typhoon and Salt
+Typhoon <a href="#ref-4" class="citation" aria-label="Reference 4">[4]</a>. Google and Mandiant found it in incident response engagements
+alongside the related frameworks PentAGI and CAIRN, used by extortion groups
+and suspected espionage operators <a href="#ref-5" class="citation" aria-label="Reference 5">[5]</a>. CERT-EU has seen activity against its
+own constituency that highly likely involved ARTEX <a href="#ref-2" class="citation" aria-label="Reference 2">[2]</a>. The FBI lists ten
+affected sectors <a href="#ref-1" class="citation" aria-label="Reference 1">[1]</a>. Those vendor labels are activity clusters rather than
+public government attribution, and worth reading as such.</span></p>
+<p>Now the part the coverage mostly skipped. Three campaigns in the public record
+report both how wide they reached and how often they landed, and the gap
+between those two numbers is the most useful thing a defender can know about
+this framework right now.</p>
+<p><span class="cite-run">In the ConnectWise campaign, Storm-0940 used ARTEX to attempt sign-ins to more
+than 2,250 Microsoft 365 tenants <a href="#ref-3" class="citation" aria-label="Reference 3">[3]</a>. Huntress identified at least 162
+compromised tenants <a href="#ref-8" class="citation" aria-label="Reference 8">[8]</a>. When I wrote that incident up in October I carried
+Huntress’s figure of 173 confirmed unauthorized sign-ins, which is a different
+measurement of a similar thing. Either way the conversion is somewhere around
+seven percent, and Microsoft is careful to add that successful authentication
+does not by itself establish that any data was accessed <a href="#ref-3" class="citation" aria-label="Reference 3">[3]</a>.</span></p>
+<p><span class="cite-run">CrowdStrike reported that the espionage group it tracks as Vapor Panda used
+ARTEX against more than 200 organizations across 14 countries and compromised
+at least nine of them <a href="#ref-8" class="citation" aria-label="Reference 8">[8]</a>. That is under five percent.</span></p>
+<p><span class="cite-run">And the password spray that opened this post converted 151,000 attempts into
+zero <a href="#ref-3" class="citation" aria-label="Reference 3">[3]</a>.</span></p>
+<p><span class="cite-run">Microsoft’s own summary says the majority of the targeting was unsuccessful
+while the actor still achieved privileged cloud persistence at many
+organizations in a brief time <a href="#ref-3" class="citation" aria-label="Reference 3">[3]</a>. Both clauses are true. ARTEX did not make
+this actor better. It made them wider, and a bad hit rate applied to 2,250
+targets is still a very bad week for 162 organizations.</span></p>
+<p><span class="cite-run">The exposure numbers are worth a second look too, because they do not agree.
+The FLASH says researchers identified over 1,600 publicly exposed ARTEX
+consoles as of early November, citing Check Point <a href="#ref-1" class="citation" aria-label="Reference 1">[1]</a>. Censys, which the same
+FLASH also cites, counted 1,465 hosts running an exposed console on November 4
+and then did the honest thing with its own number: about 650 of those sit in
+two blocks of identically configured hosting, which leaves roughly 815
+deployments that look genuinely distinct, and some of those are probably run by
+legitimate testers <a href="#ref-6" class="citation" aria-label="Reference 6">[6]</a>. A console count is not an operator count, and the FLASH
+does not reconcile the two figures it cites.</span></p>
+<p><span class="cite-run">What the exposed hosts do show is the operators’ own hygiene. Censys found 32
+open directories on ARTEX hosts during its research, exposing lateral movement
+kits, stagers, implants, and in one case an operator’s entire home directory
+including SSH keys and shell history <a href="#ref-6" class="citation" aria-label="Reference 6">[6]</a>. The server CrowdStrike built its
+South Korea report around had been sitting open since August 18, 2026, seven
+weeks before that report published <a href="#ref-6" class="citation" aria-label="Reference 6">[6]</a>. The actors running the most automated
+attack tooling available are leaving their working directories on the internet.</span></p>
+<h2 id="technical-breakdown">Technical breakdown</h2>
+<p><span class="cite-run">ARTEX introduces no new attack techniques <a href="#ref-4" class="citation" aria-label="Reference 4">[4]</a>. Every entry in the FBI’s TTP
+table is a known class of flaw or a known post-exploitation move. What is new
+is the tempo and the stubbornness.</span></p>
+<p><span class="cite-run">Google’s responders reconstructed the timing from logs. Individual execution
+sequences ran in compressed bursts of roughly 2 to 25 seconds, with extended
+pauses between operational phases. In one burst they counted 27 events in 23
+seconds, probing AWS permissions across different security groups. The
+framework wrote and immediately deleted a tiny test blob in 330 to 400
+milliseconds, and swept an ARM deployment validation dry run across 11 Azure
+resource types in eight seconds <a href="#ref-5" class="citation" aria-label="Reference 5">[5]</a>. Microsoft recorded a case where an agent
+went from searching GitHub for a client secret to reading data out of Azure Key
+Vault in five minutes <a href="#ref-4" class="citation" aria-label="Reference 4">[4]</a>.</span></p>
+<p><span class="cite-run">The stubbornness shows up as mess. In one engagement ARTEX held valid
+credentials for an external Linux web application and used an exposed,
+application-specific API to reach a database context. Getting partial command
+execution out of that generated 240 log events, and Google observed errors
+consistent with multiple sub-agents overwriting one another while chasing the
+same objective <a href="#ref-5" class="citation" aria-label="Reference 5">[5]</a>. To cross from the database into the operating system it
+reconfigured the database server’s logging to write to a web-accessible path,
+so that a subsequent query deposited a web shell there. The log record shows
+several short-lived shells with nearly sequential names, each running a
+different command, each one a correction of the last error until one finally
+executed cleanly <a href="#ref-5" class="citation" aria-label="Reference 5">[5]</a>. A human operator writes one shell. An agent writes six
+and keeps the one that works.</span></p>
+<p>That behavior leaves fingerprints. Google saw files named with an <code>artex-probe</code><span class="cite-run">
+prefix and five-digit incrementing numbers, and the same incrementing marker
+turning up in dropped filenames, created account names, their passwords, and
+email subjects <a href="#ref-5" class="citation" aria-label="Reference 5">[5]</a>. Microsoft documented two default user agent strings,
+</span><code>artex-enrich/*</code> on the short title-fetching request sent to each newly
+discovered web asset, and <code>norma/*</code><span class="cite-run"> on requests made through an agent’s
+built-in web fetch tool <a href="#ref-4" class="citation" aria-label="Reference 4">[4]</a>. Both are worth a detection rule and neither is
+worth relying on, because operators change these values specifically to beat
+static rules <a href="#ref-4" class="citation" aria-label="Reference 4">[4]</a>.</span></p>
+<p>Here is the route, assembled from the FBI’s phase table and the engagements
+Google and Microsoft documented.</p>
+<figure class="attack-chain"><figcaption class="chain-cap">ATTACK CHAIN</figcaption><ol><li class="chain-step"><span class="chain-num" aria-hidden="true">01</span><div class="chain-body"><span class="chain-label">Initial recon</span><span class="chain-detail">Over 500 web requests fuzz filenames and directories to learn which endpoints answer, while any cloud credential already in hand has its effective permissions mapped by sub-second capability checks and dry-run deployments</span></div></li><li class="chain-step is-break"><span class="chain-num" aria-hidden="true">02</span><div class="chain-body"><span class="chain-label">Initial access</span><span class="chain-detail">Whichever door the target leaves open: weak or leaked credentials, unsigned SAML assertions, SSRF, XXE, anonymous file upload, SQL injection, template injection, missing API authentication, or an administrator password left in a JavaScript bundle</span><details class="chain-break has-how"><summary>BREAK THE CHAIN HERE<span class="chain-break-cue" aria-hidden="true"></span></summary><div class="chain-break-how">Put a web application firewall in prevention mode rather than detection mode, add per-client rate limits at the gateway, and stop returning stack traces and SQL errors to unauthenticated callers. Scan repositories, container images, build artifacts and .env files for embedded secrets continuously and rotate anything found. Alert on sequential record lookups and unusually high record counts per session on partner and employee portals.</div></details></div></li><li class="chain-step is-break"><span class="chain-num" aria-hidden="true">03</span><div class="chain-body"><span class="chain-label">Establish foothold</span><span class="chain-detail">A web shell is planted, commonly by pointing the database server's logging at a web-accessible path, and several short-lived shells with incrementing names appear as agents correct their own errors</span><details class="chain-break has-how"><summary>BREAK THE CHAIN HERE<span class="chain-break-cue" aria-hidden="true"></span></summary><div class="chain-break-how">Turn on the web shell creation attack surface reduction rule and keep endpoint protection in blocking mode on every internet-facing server, Linux included. Alert on a web server process spawning a shell interpreter, and on any script file appearing in an upload directory or written by a database process.</div></details></div></li><li class="chain-step"><span class="chain-num" aria-hidden="true">04</span><div class="chain-body"><span class="chain-label">Privilege escalation</span><span class="chain-detail">Kerberoasting harvests service tickets, DCSync steals the domain key, SQL injection dumps stored credentials, and cloud compute is launched with high-value roles attached to fetch their temporary credentials</span></div></li><li class="chain-step"><span class="chain-num" aria-hidden="true">05</span><div class="chain-body"><span class="chain-label">Internal recon</span><span class="chain-detail">Iterative PowerShell against domain controllers enumerates over 110,000 directory objects, reads LAPS passwords, audits certificate templates, and inventories which Windows hosts are missing an endpoint sensor</span></div></li><li class="chain-step is-break"><span class="chain-num" aria-hidden="true">06</span><div class="chain-body"><span class="chain-label">Lateral movement</span><span class="chain-detail">Pass-the-Ticket, Pass-the-Hash, WinRM and Kerberos relay are tried against domain controllers in quick succession</span><details class="chain-break has-how"><summary>BREAK THE CHAIN HERE<span class="chain-break-cue" aria-hidden="true"></span></summary><div class="chain-break-how">This is where it stopped in Mandiant's engagement, blocked by endpoint protection before defenders severed access. Install identity sensors on all domain controllers to catch Kerberoasting and DCSync, replace reusable service account passwords with group managed service accounts, and rotate local administrator passwords per device so one captured credential does not travel.</div></details></div></li><li class="chain-step is-break"><span class="chain-num" aria-hidden="true">07</span><div class="chain-body"><span class="chain-label">Collection and exfiltration</span><span class="chain-detail">Mailboxes and databases are read, blobs are pulled in bulk, oversized volumes are created to stage data, and command output goes back out through hundreds of rotating webhook URLs</span><details class="chain-break has-how"><summary>BREAK THE CHAIN HERE<span class="chain-break-cue" aria-hidden="true"></span></summary><div class="chain-break-how">Default-deny outbound from servers and allow only the destinations each one needs. One policy covers tool downloads, webhook exfiltration and the framework's own inference traffic, which is the dependency it cannot design away.</div></details></div></li></ol></figure>
+<p><span class="cite-run">Seven steps, four of them severable. Note where the breaks are not: there is no
+control in that list that is specific to artificial intelligence. Mandiant’s
+own defensive summary says the same thing, listing control-plane isolation,
+short-lived credentials, least privilege, segmentation and behavioral detection
+as long-standing best practices <a href="#ref-5" class="citation" aria-label="Reference 5">[5]</a>.</span></p>
+<p><span class="cite-run">What does change is which signal you trust. Microsoft is explicit that the most
+reliable and durable indicator is behavioral rather than atomic: a wide variety
+of requests in a brief window, retried variations on the same technique, and
+movement to next-stage actions at machine speed <a href="#ref-4" class="citation" aria-label="Reference 4">[4]</a>. Indicators of compromise
+age out in days here. The burst pattern does not.</span></p>
+<h2 id="what-i-checked-in-the-advisories">What I checked in the advisories</h2>
+<p>Three things I went looking for, because a guide assembled from other people’s
+reports is worth less than one that has read them against each other.</p>
+<h3 id="the-flash-is-a-literature-review">The FLASH is a literature review</h3>
+<p><span class="cite-run">The FBI’s thirteen-page advisory carries eleven numbered footnotes. They
+resolve to eight outside organizations: Akamai, Microsoft, Google Threat
+Intelligence Group with Mandiant, Censys, CrowdStrike, Zscaler ThreatLabz,
+CERT-EU and Check Point Research. Seven of those are commercial vendors and one
+is a government CERT. The Source column in the FLASH’s own indicator tables
+names only CrowdStrike, Censys, Microsoft and Zscaler <a href="#ref-1" class="citation" aria-label="Reference 1">[1]</a>.</span></p>
+<p>There is no bureau telemetry in it. Not a case number, not a victim
+notification statistic, not an observation the FBI makes in its own voice.</p>
+<p>I am not holding that against the document. Aggregating eight vendor reports
+into one TLP:CLEAR artifact with an official reporting channel attached is
+genuinely useful work, and the FLASH’s structure is better than most of what it
+summarizes. But it changes how you should read it. Every claim inherits the
+visibility of a commercial sensor network, “researchers identified over 1,600
+exposed consoles” means Check Point identified them, and the FBI’s actual ask
+of you is in the Information Requested section, which runs to eight categories
+of evidence the bureau does not currently have.</p>
+<p><span class="cite-run">One small thing while I was in there. The ATT&amp;CK table lists Kerberoasting as
+T11558.003. The technique is T1558.003. One stray digit, and it will not
+resolve if someone pastes it into a coverage matrix <a href="#ref-1" class="citation" aria-label="Reference 1">[1]</a>.</span></p>
+<h3 id="the-egress-gap">The egress gap</h3>
+<p>ARTEX cannot think on your network. Every decision it makes requires a round
+trip to a model somewhere else, which is the one dependency the design cannot
+shed. I wanted to know whether the advisories tell defenders to watch for that.</p>
+<p><span class="cite-run">So I split the FLASH into its three functional sections and counted terms. The
+threat and indicator sections mention LLMs four times, list outbound API calls
+to four provider endpoints, and name a reseller domain. The Information
+Requested section asks for outbound connections to model endpoints, unfamiliar
+proxies and resellers in egress logs, and token consumption or billing
+anomalies. The Recommendations section, which is the only part a defender
+acts on, runs 4,762 characters and contains none of those terms. Its single use
+of the word “model” is about deployment models <a href="#ref-1" class="citation" aria-label="Reference 1">[1]</a>.</span></p>
+<p><span class="cite-run">CERT-EU’s guidance has the same shape. Eighteen recommendations, and the
+closest it comes is an instruction to ensure security monitoring also covers
+your own AI tools <a href="#ref-2" class="citation" aria-label="Reference 2">[2]</a>, which is a different problem.</span></p>
+<p><span class="cite-run">Then I checked whether the obvious fix would even work, and it mostly would
+not. The ARTEX deployment Zscaler recovered was configured with a base URL
+pointing at a reseller gateway rather than a provider endpoint, requesting a
+DeepSeek model through an OpenAI-compatible API <a href="#ref-7" class="citation" aria-label="Reference 7">[7]</a>. Censys found 43 exposed
+ARTEX hosts running their own gateway or reseller software, mainly CLIProxyAPI
+and New API <a href="#ref-6" class="citation" aria-label="Reference 6">[6]</a>. Blocking a list of provider domains is not the control.</span></p>
+<p><span class="cite-run">The control is default-deny egress from servers, and Microsoft does recommend
+it, under “restrict outbound connections from web servers” <a href="#ref-4" class="citation" aria-label="Reference 4">[4]</a>. It is just
+justified there by tool downloads and webhook exfiltration rather than by the
+framework’s inference dependency. Same policy, and the reason you write it down
+matters when someone asks why it is worth the operational pain.</span></p>
+<h3 id="going-back-to-october">Going back to October</h3>
+<p>I wrote about the ConnectWise Cloud Backup compromise on October 19, 2026, two
+days before Microsoft named the tooling behind it. Rereading it against the
+November record is the most useful thing in this post, because it shows what a
+working defender could and could not see while it was happening.</p>
+<p><span class="cite-run">What held up: the thesis. That post was called “They tried the password first,”
+built on Huntress’s observation that the same address appeared in a password
+spray before the application sign-ins, which Huntress offered tentatively on
+the strength of a shared IP. Microsoft’s telemetry confirmed it and supplied
+the number that makes the point properly. The password route produced 151,000
+failures and not one success. The application credential worked on the first
+try, because an application authenticates with its own secret and no MFA, no
+device check and no conditional access policy written for humans evaluates at
+all <a href="#ref-3" class="citation" aria-label="Reference 3">[3]</a>.</span></p>
+<p>What did not hold up: the dates and the scale. I dated the spraying October 13
+and 14 on Huntress’s account. Microsoft’s telemetry puts it October 10 to 14, a
+window three days wider than the one I published. And the best public figures
+available on October 19 described roughly 1,000 tenants seeing sign-ins and
+around 300 succeeding. The real attempt surface was more than 2,250 tenants.</p>
+<p>What nobody knew then and nobody has said since: how the vendor’s credential
+was obtained. I flagged that as unconfirmed in October. Six weeks, eight vendor
+reports and one FBI FLASH later, it is still unconfirmed. The step that made the
+whole campaign possible is the step with no public account of it.</p>
+<h2 id="what-defenders-should-do-next">What defenders should do next</h2>
+<h3 id="immediate-today">Immediate, today</h3>
+<ul>
+<li><span class="cite-run">Find out which internet-facing applications you own, including the ones
+security did not build the inventory for. The FBI’s list of what ARTEX is good
+at finding is a list of things nobody owns: partner portals, mobile backends,
+employee apps, sales-support systems, legacy services, business-unit
+applications <a href="#ref-1" class="citation" aria-label="Reference 1">[1]</a>.</span></li>
+<li><span class="cite-run">Move your web application firewall from detection mode to prevention mode on
+anything public, and add per-client rate limits at the gateway <a href="#ref-1" class="citation" aria-label="Reference 1">[1]</a><a href="#ref-4" class="citation" aria-label="Reference 4">[4]</a>.</span></li>
+<li><span class="cite-run">Pull management interfaces off the internet. Cloud administration, network
+device management, application publishing endpoints, hypervisors and backup
+platforms belong on trusted networks or private connectivity <a href="#ref-1" class="citation" aria-label="Reference 1">[1]</a>.</span></li>
+<li><span class="cite-run">Review service principal sign-ins separately from user sign-ins, successes
+and failures apart, and do not limit the review to published vendor IPs
+<a href="#ref-1" class="citation" aria-label="Reference 1">[1]</a><a href="#ref-3" class="citation" aria-label="Reference 3">[3]</a>. If you have third-party applications with standing consent in your
+tenant, that is your ConnectWise exposure whoever the vendor is.</span></li>
+</ul>
+<h3 id="near-term-this-week">Near term, this week</h3>
+<ul>
+<li><span class="cite-run">Write default-deny egress for your internet-facing servers. Allow the
+destinations each one needs and alert on the rest <a href="#ref-4" class="citation" aria-label="Reference 4">[4]</a>.</span></li>
+<li><span class="cite-run">Put identity sensors on every domain controller, so Kerberoasting and DCSync
+alert rather than appearing in a log you read later <a href="#ref-4" class="citation" aria-label="Reference 4">[4]</a>.</span></li>
+<li><span class="cite-run">Build the behavioral detection, not the indicator list. Alert on volume: a
+wide spread of request types from one source in a short window, sequential
+record lookups on a portal, a sudden jump in records returned per session
+<a href="#ref-1" class="citation" aria-label="Reference 1">[1]</a><a href="#ref-4" class="citation" aria-label="Reference 4">[4]</a>.</span></li>
+<li>Add the cheap atomic rules anyway. The <code>artex-enrich/*</code> and <code>norma/*</code><span class="cite-run"> user
+agents, script files appearing in upload directories, and a web server
+process spawning a shell <a href="#ref-4" class="citation" aria-label="Reference 4">[4]</a>. They cost nothing and they catch the operators
+who changed nothing.</span></li>
+<li><span class="cite-run">Decide who can isolate a host without asking permission. Three hours from
+targeting to privileged access <a href="#ref-1" class="citation" aria-label="Reference 1">[1]</a><a href="#ref-3" class="citation" aria-label="Reference 3">[3]</a> means an escalation path with a
+business-hours assumption in it is not a control.</span></li>
+</ul>
+<h3 id="structural-this-quarter">Structural, this quarter</h3>
+<ul>
+<li><span class="cite-run">Stop closing low-severity findings as not worth fixing. CERT-EU’s
+recommendation is to retain all findings, including non-severe ones, in the
+remediation cycle, precisely because agentic tooling chains minor
+misconfigurations into real attack paths <a href="#ref-2" class="citation" aria-label="Reference 2">[2]</a>. This is the single most
+consequential change on this list and it is a process change, not a purchase.</span></li>
+<li><span class="cite-run">Get application secrets out of code and move workloads to managed identities
+where you can, with continuous scanning on repositories, images, pipelines
+and configuration files <a href="#ref-4" class="citation" aria-label="Reference 4">[4]</a>.</span></li>
+<li><span class="cite-run">Map your own attack paths before an agent does. The framework builds a graph
+of your estate as it goes; the defense is to have built that graph first and
+found the choke points <a href="#ref-4" class="citation" aria-label="Reference 4">[4]</a>.</span></li>
+<li><span class="cite-run">Consider deception seriously, which is new advice and the only genuinely
+agent-specific item here. Microsoft reports that honeypots, tarpits and what
+it calls fake wins, which present convincing evidence that the objective is
+already complete, can cause an autonomous agent to stop on a false success,
+and that in testing these reduced attack traffic reaching real assets while
+producing high-confidence signal <a href="#ref-4" class="citation" aria-label="Reference 4">[4]</a>. An agent with a step budget and no
+judgment is vulnerable to a tactic that would never fool a person.</span></li>
+</ul>
+<h2 id="checklist">Checklist</h2>
+<ul>
+<li>Internet-facing application inventory includes peripheral and business-unit
+systems</li>
+<li>Web application firewall in prevention mode, with rate limits, on everything
+public</li>
+<li>Management and publishing interfaces not reachable from the internet</li>
+<li>Default-deny outbound from servers, allow-listed per server</li>
+<li>Endpoint protection in blocking mode on every internet-facing server,
+including Linux</li>
+<li>Web shell creation rule enabled; alert on web server processes spawning shells</li>
+<li>Identity sensors on all domain controllers</li>
+<li>Service principal sign-ins reviewed separately, successes and failures apart</li>
+<li>Third-party applications with standing tenant consent inventoried by
+application ID</li>
+<li>Reusable service account passwords replaced with group managed service
+accounts; local administrator passwords rotated per device</li>
+<li>Behavioral alerting on request-volume and record-access anomalies, not only
+IOC matches</li>
+<li>Low-severity findings retained in the remediation cycle rather than closed</li>
+<li>Documented authority to isolate a host out of hours, exercised at least once</li>
+<li>Secrets scanning running on repositories, container images, pipelines and
+configuration files</li>
+</ul>
+<h2 id="the-tooling-got-better-the-doors-did-not-change">The tooling got better. The doors did not change.</h2>
+<p>The uncomfortable thing about ARTEX is not that it is sophisticated. It is that
+it is not, and it worked anyway.</p>
+<p><span class="cite-run">Google’s assessment is that current adversary use of these frameworks is still
+early, characterized by open-source tools used in low-sophistication ways
+producing broad, noisy, and still successful campaigns <a href="#ref-5" class="citation" aria-label="Reference 5">[5]</a>. That is an accurate
+and slightly damning description of the state of defense, not of offense.
+Something that leaves 240 log events behind a single partial command execution,
+writes six web shells to get one working, and sprays 151,000 passwords into
+account lockouts should not be achieving privileged cloud access in under three
+hours. It does because the things it finds are the things we have collectively
+decided to live with: the portal nobody inventoried, the secret in the
+JavaScript bundle, the vendor application with directory-wide read and write
+consent and a credential outside our control.</span></p>
+<p>So I would not spend this quarter buying a defense against agentic attacks.
+Every break in that chain is a control that existed in 2019, and in the one
+engagement where the chain was severed it was severed by endpoint protection
+doing its ordinary job. I would spend it on the two changes that specifically
+account for what the agent does differently. Stop deferring low-severity
+findings, because the economics that justified deferring them assumed an
+attacker whose time was worth something. And give somebody the authority to
+isolate a host at three in the morning without a conference call, because the
+alerts are firing, they are firing loudly, and the only thing an attacker at
+machine speed is really buying is the gap between your detection and your
+permission to act.</p>
+</div><section class="faq" aria-labelledby="faq-heading" data-astro-cid-jo55ryrt><h2 class="label" id="faq-heading" data-astro-cid-jo55ryrt>FREQUENTLY ASKED</h2><dl data-astro-cid-jo55ryrt><div class="qa" data-astro-cid-jo55ryrt><dt data-astro-cid-jo55ryrt>Is ARTEX malware? Will my EDR block it?</dt><dd data-astro-cid-jo55ryrt>ARTEX is not an implant and it does not usually run on your network. It runs on the operator&#39;s server and reaches you over the network like any other scanner, so there is nothing on your endpoints to detect until an agent has already landed. What your endpoint tooling catches is the second half: a web server process spawning a shell, a web shell appearing in an upload directory, rapid reads of configuration files and private keys. Microsoft Defender Antivirus does carry a behavioral detection named Behavior:Win64/ArtexAI, but treating ARTEX as a signature problem is the wrong model. It is an orchestrator for tools you already detect.</dd></div><div class="qa" data-astro-cid-jo55ryrt><dt data-astro-cid-jo55ryrt>We are not a bank or a defense contractor. Does this apply to us?</dt><dd data-astro-cid-jo55ryrt>The FBI&#39;s own framing is about what gets overlooked rather than what is valuable. The systems named are partner and supplier portals, mobile backends, employee applications, sales-support systems, legacy services, third-party integrations, and applications built by one business unit that security never inventoried. Those exist in organizations of every size, and an agent with no hourly rate will test all of them. South Korean police arrested seven suspects over attacks on more than 90 organizations that included hospitals and schools.</dd></div><div class="qa" data-astro-cid-jo55ryrt><dt data-astro-cid-jo55ryrt>Should we block api.anthropic.com, api.deepseek.com and the other model endpoints?</dt><dd data-astro-cid-jo55ryrt>As a standalone control, no, and the reason is in the advisory&#39;s own evidence. The ARTEX deployment Zscaler recovered was configured to point at a reseller gateway rather than a provider endpoint, and Censys found 43 exposed ARTEX hosts running self-hosted gateway or reseller software. Microsoft states plainly that ARTEX activity is not necessarily visible in any single provider&#39;s telemetry. The control that actually holds is default-deny outbound from your servers, where you allow the destinations each server needs and alert on everything else. That catches inference traffic, tool downloads and webhook exfiltration with one policy instead of a domain list you have to maintain.</dd></div><div class="qa" data-astro-cid-jo55ryrt><dt data-astro-cid-jo55ryrt>Does ARTEX find vulnerabilities nobody knows about?</dt><dd data-astro-cid-jo55ryrt>There is no public evidence of that. Microsoft says it introduces no new attack techniques and runs common pre-existing penetration testing tools. Every capability in the FBI&#39;s table is a known class: SQL injection, server-side template injection, XXE, file upload flaws, IDOR, authentication bypass, Kerberoasting, DCSync. What changes is that low-severity findings you deferred because chaining them was not worth a human tester&#39;s afternoon now get chained in seconds. CERT-EU draws the only conclusion that follows, which is to keep non-severe findings in the remediation cycle.</dd></div><div class="qa" data-astro-cid-jo55ryrt><dt data-astro-cid-jo55ryrt>How much time do we actually have once this starts?</dt><dd data-astro-cid-jo55ryrt>Less than the alert pipeline assumes. Microsoft recorded multiple intrusions where privileged access came under three hours after initial targeting, and in one case an agent went from finding a secret in a public repository to reading an Azure Key Vault in five minutes. Google&#39;s incident responders timed individual execution bursts at 2 to 25 seconds, with 27 distinct events inside 23 seconds in one case. The activity is loud enough to alert. The question your tabletop should answer is who can isolate a host at 2am without waking anyone up.</dd></div></dl></section><aside class="confidence" aria-labelledby="confidence-heading" data-astro-cid-j6o3mlwn><div class="label" id="confidence-heading" data-astro-cid-j6o3mlwn>CONFIDENCE AND LIMITATIONS</div><p data-astro-cid-j6o3mlwn>This is a moving story and almost none of it is government-originated. The FBI&#39;s FLASH is assembled from eleven footnotes to eight outside organizations, which I counted and list below, so its claims carry the visibility limits of eight commercial sensor networks rather than bureau case data. The exposure counts disagree: the FLASH says over 1,600 exposed consoles citing Check Point, while Censys, which the same FLASH also cites, counted 1,465 on November 4, 2026 and judged roughly 815 of those to be distinct deployments. Conversion figures come from different firms measuring different things: Microsoft counted attempted sign-ins, Huntress counted compromised tenants, and Microsoft states explicitly that successful authentication does not establish that data was accessed. Attribution labels like Storm-0940, UNC7228 and Vapor Panda are vendor activity clusters, not public government attribution. I could not open Check Point&#39;s or CrowdStrike&#39;s reports at source, so where their figures appear I have named the document that carried them to me rather than citing them as read. The per-section word counts in the advisory analysis are mine, run against the published PDF on December 1, 2026.</p></aside><section class="refs" aria-labelledby="refs-heading" data-astro-cid-j6o3mlwn><h2 class="label" id="refs-heading" data-astro-cid-j6o3mlwn>REFERENCES</h2><ol data-astro-cid-j6o3mlwn><li id="ref-1" data-astro-cid-j6o3mlwn><span class="mono num" data-astro-cid-j6o3mlwn>[1]</span><span class="body" data-astro-cid-j6o3mlwn><a href="https://www.ic3.gov/CSA/2026/261113.pdf" rel="noopener nofollow" target="_blank" data-astro-cid-j6o3mlwn>Threat Overview of ARTEX Autonomous Penetration Testing Framework (FLASH-20261113-001)</a><span class="meta mono" data-astro-cid-j6o3mlwn>Federal Bureau of Investigation · Published November 13, 2026 · Accessed December 1, 2026</span></span><span class="mono tier" data-tier="primary" data-astro-cid-j6o3mlwn>PRIMARY</span></li><li id="ref-2" data-astro-cid-j6o3mlwn><span class="mono num" data-astro-cid-j6o3mlwn>[2]</span><span class="body" data-astro-cid-j6o3mlwn><a href="https://cert.europa.eu/blog/from-penetration-testing-to-cyber-threat-beware-of-artex" rel="noopener nofollow" target="_blank" data-astro-cid-j6o3mlwn>From Penetration Testing to Cyber Threat: Beware of ARTEX</a><span class="meta mono" data-astro-cid-j6o3mlwn>CERT-EU · Published November 5, 2026 · Accessed December 1, 2026</span></span><span class="mono tier" data-tier="primary" data-astro-cid-j6o3mlwn>PRIMARY</span></li><li id="ref-3" data-astro-cid-j6o3mlwn><span class="mono num" data-astro-cid-j6o3mlwn>[3]</span><span class="body" data-astro-cid-j6o3mlwn><a href="https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/" rel="noopener nofollow" target="_blank" data-astro-cid-j6o3mlwn>AI-driven, large-scale nation-state campaign using ARTEX enables supply chain compromise</a><span class="meta mono" data-astro-cid-j6o3mlwn>Microsoft Security Research and Microsoft Threat Intelligence · Published October 21, 2026 · Accessed December 1, 2026</span></span><span class="mono tier" data-tier="vendor-research" data-astro-cid-j6o3mlwn>VENDOR RESEARCH</span></li><li id="ref-4" data-astro-cid-j6o3mlwn><span class="mono num" data-astro-cid-j6o3mlwn>[4]</span><span class="body" data-astro-cid-j6o3mlwn><a href="https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/" rel="noopener nofollow" target="_blank" data-astro-cid-j6o3mlwn>What defenders need to know about ARTEX, the agentic AI framework threat actors abuse</a><span class="meta mono" data-astro-cid-j6o3mlwn>Microsoft Threat Intelligence · Published November 25, 2026 · Accessed December 1, 2026</span></span><span class="mono tier" data-tier="vendor-research" data-astro-cid-j6o3mlwn>VENDOR RESEARCH</span></li><li id="ref-5" data-astro-cid-j6o3mlwn><span class="mono num" data-astro-cid-j6o3mlwn>[5]</span><span class="body" data-astro-cid-j6o3mlwn><a href="https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks" rel="noopener nofollow" target="_blank" data-astro-cid-j6o3mlwn>ARTEX and Friends: Enter Agentic Offensive Frameworks</a><span class="meta mono" data-astro-cid-j6o3mlwn>Google Threat Intelligence Group and Mandiant · Published October 30, 2026 · Accessed December 1, 2026</span></span><span class="mono tier" data-tier="vendor-research" data-astro-cid-j6o3mlwn>VENDOR RESEARCH</span></li><li id="ref-6" data-astro-cid-j6o3mlwn><span class="mono num" data-astro-cid-j6o3mlwn>[6]</span><span class="body" data-astro-cid-j6o3mlwn><a href="https://censys.com/blog/artex-agentic-asbestos/" rel="noopener nofollow" target="_blank" data-astro-cid-j6o3mlwn>ARTEX: Agentic Asbestos</a><span class="meta mono" data-astro-cid-j6o3mlwn>Censys · Published November 5, 2026 · Accessed December 1, 2026</span></span><span class="mono tier" data-tier="vendor-research" data-astro-cid-j6o3mlwn>VENDOR RESEARCH</span></li><li id="ref-7" data-astro-cid-j6o3mlwn><span class="mono num" data-astro-cid-j6o3mlwn>[7]</span><span class="body" data-astro-cid-j6o3mlwn><a href="https://www.zscaler.com/blogs/security-research/inside-global-ai-assisted-hacking-campaign" rel="noopener nofollow" target="_blank" data-astro-cid-j6o3mlwn>Inside a Global AI-Assisted Hacking Campaign</a><span class="meta mono" data-astro-cid-j6o3mlwn>Zscaler ThreatLabz · Published October 21, 2026 · Accessed December 1, 2026</span></span><span class="mono tier" data-tier="vendor-research" data-astro-cid-j6o3mlwn>VENDOR RESEARCH</span></li><li id="ref-8" data-astro-cid-j6o3mlwn><span class="mono num" data-astro-cid-j6o3mlwn>[8]</span><span class="body" data-astro-cid-j6o3mlwn><a href="https://www.bleepingcomputer.com/news/security/fbi-warns-artex-ai-hacking-tool-is-powering-global-cyberattacks/" rel="noopener nofollow" target="_blank" data-astro-cid-j6o3mlwn>FBI warns ARTEX AI hacking tool is powering global cyberattacks</a><span class="meta mono" data-astro-cid-j6o3mlwn>BleepingComputer · Published November 15, 2026 · Accessed December 1, 2026</span></span><span class="mono tier" data-tier="journalism" data-astro-cid-j6o3mlwn>JOURNALISM</span></li></ol></section><section class="cta" aria-labelledby="cta-heading" data-astro-cid-pmq6rq5t><h2 class="label" id="cta-heading" data-astro-cid-pmq6rq5t>BEFORE YOU GO</h2><div class="grid" data-astro-cid-pmq6rq5t><div class="cell" data-astro-cid-pmq6rq5t><h3 data-astro-cid-pmq6rq5t>Was this useful?</h3><p data-astro-cid-pmq6rq5t>Tell me what you'd change, what was unclear, or what you'd want covered next. Replies shape what gets written.</p><a class="chip" href="mailto:shreyas.lipare@cyberneticsintern.com?subject=Feedback%3A%20It%20tried%202%2C250%20tenants.%20It%20landed%20about%20162." data-astro-cid-pmq6rq5t>SEND FEEDBACK ↗</a></div><div class="cell" data-astro-cid-pmq6rq5t><h3 data-astro-cid-pmq6rq5t>The newsletter</h3><form class="signup" action="https://app.kit.com/forms/9801085/subscriptions" method="post" target="_blank" data-astro-cid-pmq6rq5t><label class="sr-only" for="nl-email" data-astro-cid-pmq6rq5t>Email address</label><input id="nl-email" type="email" name="email_address" required placeholder="you@company.com" autocomplete="email" data-astro-cid-pmq6rq5t><button type="submit" data-astro-cid-pmq6rq5t>SUBSCRIBE</button></form></div><div class="cell" data-astro-cid-pmq6rq5t><h3 data-astro-cid-pmq6rq5t>Follow along</h3><p data-astro-cid-pmq6rq5t>Notes between posts, and whatever I'm breaking in the lab.</p><a class="chip" href="https://www.linkedin.com/in/shrey-lipare/" rel="me noopener" target="_blank" data-astro-cid-pmq6rq5t>LINKEDIN ↗</a></div></div><a class="next" href="/blog/connectwise-cloud-backup-service-principal-m365/" data-astro-cid-pmq6rq5t><span class="mono kicker" data-astro-cid-pmq6rq5t>READ NEXT</span><span class="title" data-astro-cid-pmq6rq5t>They tried the password first</span><span class="mono arrow" data-astro-cid-pmq6rq5t>↗</span></a></section></article></main><footer class="foot" data-astro-cid-b5rvqjkb><div class="page" data-astro-cid-b5rvqjkb><div class="foot-grid" data-astro-cid-b5rvqjkb><div data-astro-cid-b5rvqjkb><div class="label" data-astro-cid-b5rvqjkb>CYBERNETIC INTERN</div><p class="tagline" data-astro-cid-b5rvqjkb>Security writing from someone who does the work. Incidents, vulnerabilities and defenses: explained plainly first, then in technical depth, with every claim cited to a primary source.</p></div><div class="links mono" data-astro-cid-b5rvqjkb><a href="/" data-astro-cid-b5rvqjkb>Portfolio</a><a href="/blog/" data-astro-cid-b5rvqjkb>All posts</a><a href="/blog/rss.xml" data-astro-cid-b5rvqjkb>RSS</a><a href="https://www.linkedin.com/in/shrey-lipare/" rel="me noopener" target="_blank" data-astro-cid-b5rvqjkb>LinkedIn</a></div></div><div class="colophon mono" data-astro-cid-b5rvqjkb>SHREYAS LIPARE · GCIH · CEH MASTER · © 2026</div></div></footer></body></html>
