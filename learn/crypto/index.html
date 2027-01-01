@@ -1,0 +1,351 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-b5rvqjkb><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cryptography in Practice | Cybernetic Intern</title><meta name="description" content="Hashing versus encryption, certificates and PKI, key exchange and signing, and how each is commonly misused."><meta name="author" content="Shreyas Lipare"><link rel="canonical" href="https://cyberneticsintern.com/learn/crypto/"><meta property="og:type" content="website"><meta property="og:title" content="Cryptography in Practice | Cybernetic Intern"><meta property="og:description" content="Hashing versus encryption, certificates and PKI, key exchange and signing, and how each is commonly misused."><meta property="og:url" content="https://cyberneticsintern.com/learn/crypto/"><meta property="og:site_name" content="Cybernetic Intern"><meta property="og:image" content="https://cyberneticsintern.com/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Cybernetic Intern, Shreyas Lipare"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://cyberneticsintern.com/og.png"><meta name="theme-color" content="#06070a"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;: &quot;4486d41118e94aaf90ff3d30129572d4&quot;}"></script><link rel="alternate" type="application/rss+xml" title="Cybernetic Intern" href="/blog/rss.xml"><link rel="stylesheet" href="/_astro/BlogBase.DHpy37xW.css"><link rel="stylesheet" href="/_astro/index.D6nBT0qt.css"></head><body data-astro-cid-b5rvqjkb><a class="skip" href="#main" data-astro-cid-b5rvqjkb>SKIP TO CONTENT</a><header class="bar" data-astro-cid-b5rvqjkb><div class="page inner" data-astro-cid-b5rvqjkb><a class="mono home" href="/" data-astro-cid-b5rvqjkb>← CYBERNETICSINTERN.COM</a><a class="mono brand" href="/blog/" data-astro-cid-b5rvqjkb>CYBERNETIC INTERN</a></div></header><main id="main" data-astro-cid-b5rvqjkb><section class="hero" data-astro-cid-5tl5wkb7><div class="page hero-grid" data-astro-cid-5tl5wkb7><div class="intro" data-astro-cid-5tl5wkb7><a class="mono back" href="/learn/" data-astro-cid-5tl5wkb7>← DOMAIN MAP</a><div class="kicker mono" data-astro-cid-5tl5wkb7><span data-astro-cid-5tl5wkb7>DOMAIN 09 / 10</span><span class="state" data-astro-cid-5tl5wkb7>PLANNED</span></div><h1 data-astro-cid-5tl5wkb7>Cryptography in Practice</h1><p class="blurb" data-astro-cid-5tl5wkb7>Hashing versus encryption, certificates and PKI, key exchange and signing, and how each is commonly misused.</p><dl class="stats" data-astro-cid-5tl5wkb7><div data-astro-cid-5tl5wkb7><dt class="mono" data-astro-cid-5tl5wkb7>PUBLISHED</dt><dd data-astro-cid-5tl5wkb7>0<small data-astro-cid-5tl5wkb7>/50</small></dd></div></dl><div class="ticks" aria-hidden="true" data-astro-cid-5tl5wkb7><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i></div><p class="mono yours" data-yours hidden data-astro-cid-5tl5wkb7><span data-yours-count data-astro-cid-5tl5wkb7></span><button type="button" data-yours-reset data-astro-cid-5tl5wkb7>CLEAR</button></p></div><div class="sky" data-sky data-astro-cid-5tl5wkb7><canvas data-field aria-hidden="true" data-astro-cid-5tl5wkb7></canvas><a class="tip" data-tip href="#" tabindex="-1" hidden data-astro-cid-5tl5wkb7><span class="mono" data-tip-n data-astro-cid-5tl5wkb7></span><span class="tip-title" data-tip-title data-astro-cid-5tl5wkb7></span></a><p class="mono legend" aria-hidden="true" data-astro-cid-5tl5wkb7>FIFTY STARS, NONE LIT YET</p></div></div></section><section class="page" data-astro-cid-5tl5wkb7><p class="empty" data-astro-cid-5tl5wkb7>Nothing here yet. This domain is on the map because it is planned, not because it is finished. The domains with something to read are below.</p></section><section class="page practice-wrap" id="practice" aria-label="Ranges for Cryptography in Practice" data-astro-cid-5tl5wkb7><h2 class="mono" data-astro-cid-5tl5wkb7><span data-astro-cid-5tl5wkb7>PRACTICE IT · THE RANGE</span><span class="rule" data-astro-cid-5tl5wkb7></span></h2><ul class="practice" data-astro-cid-5tl5wkb7><li data-astro-cid-5tl5wkb7><a href="/range/works-in-my-browser/" data-astro-cid-5tl5wkb7><span class="mono lvl" data-astro-cid-5tl5wkb7>Recruit</span><span class="rname" data-astro-cid-5tl5wkb7>Works In My Browser</span><span class="rblurb" data-astro-cid-5tl5wkb7>The certificate was renewed last night. Every browser shows a padlock. The payment provider says it cannot verify it, and paid orders are piling up unshipped.</span><span class="mono enter" data-astro-cid-5tl5wkb7>RUN IT →</span></a></li></ul></section><nav class="page others" aria-label="Other domains" data-astro-cid-5tl5wkb7><div class="pn" data-astro-cid-5tl5wkb7><a href="/learn/appsec/" data-astro-cid-5tl5wkb7><span class="mono" data-astro-cid-5tl5wkb7>← PREVIOUS DOMAIN</span><span class="pn-name" data-astro-cid-5tl5wkb7>Application Security</span></a><a class="r" href="/learn/threat-intel/" data-astro-cid-5tl5wkb7><span class="mono" data-astro-cid-5tl5wkb7>NEXT DOMAIN →</span><span class="pn-name" data-astro-cid-5tl5wkb7>Threat Intelligence</span></a></div><ul class="dlist" data-astro-cid-5tl5wkb7><li data-astro-cid-5tl5wkb7><a href="/learn/detection/" data-astro-cid-5tl5wkb7><span class="mono" data-astro-cid-5tl5wkb7>01</span><span class="dname" data-astro-cid-5tl5wkb7>Detection Engineering</span><span class="mono dcount" data-astro-cid-5tl5wkb7>50/50</span><span class="dbar" data-astro-cid-5tl5wkb7><i style="width:100%" data-astro-cid-5tl5wkb7></i></span></a></li><li data-astro-cid-5tl5wkb7><a href="/learn/identity/" data-astro-cid-5tl5wkb7><span class="mono" data-astro-cid-5tl5wkb7>02</span><span class="dname" data-astro-cid-5tl5wkb7>Identity and Access</span><span class="mono dcount" data-astro-cid-5tl5wkb7>50/50</span><span class="dbar" data-astro-cid-5tl5wkb7><i style="width:100%" data-astro-cid-5tl5wkb7></i></span></a></li><li data-astro-cid-5tl5wkb7><a href="/learn/incident-response/" data-astro-cid-5tl5wkb7><span class="mono" data-astro-cid-5tl5wkb7>03</span><span class="dname" data-astro-cid-5tl5wkb7>Incident Response</span><span class="mono dcount" data-astro-cid-5tl5wkb7>20/50</span><span class="dbar" data-astro-cid-5tl5wkb7><i style="width:40%" data-astro-cid-5tl5wkb7></i></span></a></li><li data-astro-cid-5tl5wkb7><a href="/learn/networking/" data-astro-cid-5tl5wkb7><span class="mono" data-astro-cid-5tl5wkb7>04</span><span class="dname" data-astro-cid-5tl5wkb7>Networking Foundations</span><span class="mono dcount" data-astro-cid-5tl5wkb7>0/50</span><span class="dbar" data-astro-cid-5tl5wkb7><i style="width:0%" data-astro-cid-5tl5wkb7></i></span></a></li><li data-astro-cid-5tl5wkb7><a href="/learn/windows/" data-astro-cid-5tl5wkb7><span class="mono" data-astro-cid-5tl5wkb7>05</span><span class="dname" data-astro-cid-5tl5wkb7>Windows Security</span><span class="mono dcount" data-astro-cid-5tl5wkb7>0/50</span><span class="dbar" data-astro-cid-5tl5wkb7><i style="width:0%" data-astro-cid-5tl5wkb7></i></span></a></li><li data-astro-cid-5tl5wkb7><a href="/learn/linux/" data-astro-cid-5tl5wkb7><span class="mono" data-astro-cid-5tl5wkb7>06</span><span class="dname" data-astro-cid-5tl5wkb7>Linux Security</span><span class="mono dcount" data-astro-cid-5tl5wkb7>0/50</span><span class="dbar" data-astro-cid-5tl5wkb7><i style="width:0%" data-astro-cid-5tl5wkb7></i></span></a></li><li data-astro-cid-5tl5wkb7><a href="/learn/cloud/" data-astro-cid-5tl5wkb7><span class="mono" data-astro-cid-5tl5wkb7>07</span><span class="dname" data-astro-cid-5tl5wkb7>Cloud Security</span><span class="mono dcount" data-astro-cid-5tl5wkb7>0/50</span><span class="dbar" data-astro-cid-5tl5wkb7><i style="width:0%" data-astro-cid-5tl5wkb7></i></span></a></li><li data-astro-cid-5tl5wkb7><a href="/learn/appsec/" data-astro-cid-5tl5wkb7><span class="mono" data-astro-cid-5tl5wkb7>08</span><span class="dname" data-astro-cid-5tl5wkb7>Application Security</span><span class="mono dcount" data-astro-cid-5tl5wkb7>0/50</span><span class="dbar" data-astro-cid-5tl5wkb7><i style="width:0%" data-astro-cid-5tl5wkb7></i></span></a></li><li data-astro-cid-5tl5wkb7><a href="/learn/crypto/" aria-current="page" data-astro-cid-5tl5wkb7><span class="mono" data-astro-cid-5tl5wkb7>09</span><span class="dname" data-astro-cid-5tl5wkb7>Cryptography in Practice</span><span class="mono dcount" data-astro-cid-5tl5wkb7>0/50</span><span class="dbar" data-astro-cid-5tl5wkb7><i style="width:0%" data-astro-cid-5tl5wkb7></i></span></a></li><li data-astro-cid-5tl5wkb7><a href="/learn/threat-intel/" data-astro-cid-5tl5wkb7><span class="mono" data-astro-cid-5tl5wkb7>10</span><span class="dname" data-astro-cid-5tl5wkb7>Threat Intelligence</span><span class="mono dcount" data-astro-cid-5tl5wkb7>0/50</span><span class="dbar" data-astro-cid-5tl5wkb7><i style="width:0%" data-astro-cid-5tl5wkb7></i></span></a></li></ul></nav><script>(function(){const domainSlug = "crypto";
+const lessons = [];
+const total = 50;
+
+    (function () {
+      /* Per-reader progress, kept in this browser and nowhere else. No account,
+         no server, nothing leaving the machine. */
+      var KEY = "ci:learn:read";
+      function load() {
+        try {
+          return JSON.parse(localStorage.getItem(KEY) || "{}") || {};
+        } catch (e) {
+          return {};
+        }
+      }
+      var read = load();
+      function seen(l) { return !!read[domainSlug + "/" + l.id]; }
+      function nextIndex() {
+        for (var i = 0; i < lessons.length; i++) if (!seen(lessons[i])) return i;
+        return -1;
+      }
+
+      var $ = function (s) { return document.querySelector(s); };
+      var $$ = function (s) { return [].slice.call(document.querySelectorAll(s)); };
+
+      var items = $$("[data-lesson]");
+      var ticks = $$("[data-tick]");
+      var groups = $$("[data-group]");
+      var q = $("[data-q]");
+      var shown = $("[data-shown]");
+      var none = $("[data-none]");
+      var chips = $$("[data-level]");
+      var unreadBtn = $("[data-unread]");
+      var level = "all";
+      var unreadOnly = false;
+
+      function paint() {
+        var n = 0;
+        lessons.forEach(function (l, i) {
+          var s = seen(l);
+          if (s) n++;
+          if (items[i]) items[i].classList.toggle("is-read", s);
+          if (ticks[i]) ticks[i].classList.toggle("read", s);
+        });
+        groups.forEach(function (g) {
+          var all = g.querySelectorAll("[data-lesson]").length;
+          var got = g.querySelectorAll("[data-lesson].is-read").length;
+          g.querySelector("[data-group-read]").textContent = got ? got + "/" + all + " READ" : "";
+        });
+
+        var line = $("[data-yours]");
+        line.hidden = n === 0;
+        $("[data-yours-count]").textContent =
+          "YOU HAVE READ " + n + " OF " + lessons.length + " PUBLISHED";
+
+        var go = $("[data-go]");
+        if (go) {
+          var k = nextIndex();
+          var l = lessons[k < 0 ? 0 : k];
+          go.href = l.href;
+          $("[data-go-label]").textContent =
+            k < 0 ? "ALL READ · START AGAIN" : n ? "CONTINUE AT " + l.n : "START AT " + l.n;
+          $("[data-go-title]").textContent = l.title;
+        }
+      }
+
+      function filter() {
+        var term = q ? q.value.trim().toLowerCase() : "";
+        var n = 0;
+        items.forEach(function (li) {
+          var ok =
+            (level === "all" || li.getAttribute("data-kind") === level) &&
+            (!unreadOnly || !li.classList.contains("is-read")) &&
+            (!term || li.getAttribute("data-text").indexOf(term) >= 0);
+          li.hidden = !ok;
+          if (ok) n++;
+        });
+        groups.forEach(function (g) {
+          g.hidden = !g.querySelector("[data-lesson]:not([hidden])");
+        });
+        if (shown) shown.textContent = n + (n === 1 ? " LESSON" : " LESSONS");
+        if (none) none.hidden = n > 0;
+      }
+
+      if (q) q.addEventListener("input", filter);
+      chips.forEach(function (c) {
+        c.addEventListener("click", function () {
+          level = c.getAttribute("data-level");
+          chips.forEach(function (o) { o.setAttribute("aria-pressed", String(o === c)); });
+          filter();
+        });
+      });
+      if (unreadBtn) {
+        unreadBtn.addEventListener("click", function () {
+          unreadOnly = !unreadOnly;
+          unreadBtn.setAttribute("aria-pressed", String(unreadOnly));
+          filter();
+        });
+      }
+      $("[data-yours-reset]").addEventListener("click", function () {
+        Object.keys(read).forEach(function (k) {
+          if (k.indexOf(domainSlug + "/") === 0) delete read[k];
+        });
+        try { localStorage.setItem(KEY, JSON.stringify(read)); } catch (e) {}
+        paint();
+        filter();
+        draw();
+      });
+
+      var bar = $(".bar");
+      function barHeight() {
+        if (bar) {
+          document.documentElement.style.setProperty(
+            "--bar-h", Math.round(bar.getBoundingClientRect().height) + "px");
+        }
+      }
+
+      /* ── the constellation ──────────────────────────────────────────
+         The same stars as the domain map, laid out as one spiral in reading
+         order: 01 at the heart, each new piece further out, the unwritten
+         ones dark around the rim. Canvas is decoration plus a pointer target;
+         every destination is also a real link in the list below. */
+      var sky = $("[data-sky]");
+      var cv = $("[data-field]");
+      var ctx = cv.getContext("2d");
+      var tip = $("[data-tip]");
+      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var W = 0, H = 0, R = 0, yaw = 0.6, t = 0, hover = -1, pts = [];
+      var T0 = Math.PI * 1.5, T1 = Math.PI * 6.4, TILT = 0.6;
+
+      var stars = [];
+      for (var i = 0; i < total; i++) {
+        var th = Math.sqrt(T0 * T0 + ((T1 * T1 - T0 * T0) * i) / (total - 1));
+        stars.push({ a: th, r: th / T1, y: Math.sin(i * 12.9898) * 0.025, tw: i * 1.7 });
+      }
+
+      var glow = document.createElement("canvas");
+      glow.width = glow.height = 64;
+      (function () {
+        var g = glow.getContext("2d");
+        var gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+        gr.addColorStop(0, "rgba(148,188,227,0.85)");
+        gr.addColorStop(0.3, "rgba(148,188,227,0.32)");
+        gr.addColorStop(0.65, "rgba(148,188,227,0.08)");
+        gr.addColorStop(1, "rgba(148,188,227,0)");
+        g.fillStyle = gr;
+        g.fillRect(0, 0, 64, 64);
+      })();
+
+      function size() {
+        barHeight();
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = cv.clientWidth;
+        H = cv.clientHeight;
+        cv.width = W * dpr;
+        cv.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        R = Math.min(W / 2 - 24, (H / 2 - 30) / TILT) * 0.96;
+      }
+
+      function place() {
+        pts = stars.map(function (s) {
+          var x = Math.cos(s.a + yaw) * s.r;
+          var z = Math.sin(s.a + yaw) * s.r;
+          var k = 1 + z * 0.14;
+          return { x: W / 2 + x * R * k, y: H / 2 - 8 + (z * TILT + s.y) * R * k, k: k };
+        });
+      }
+
+      function draw() {
+        if (!W) return;
+        place();
+        ctx.clearRect(0, 0, W, H);
+        var lit = lessons.length;
+
+        /* orbit guides */
+        ctx.strokeStyle = "#2c455d";
+        ctx.lineWidth = 1;
+        [0.45, 0.75, 1.08].forEach(function (r) {
+          ctx.globalAlpha = 0.28;
+          ctx.beginPath();
+          ctx.ellipse(W / 2, H / 2 - 8, R * r, R * r * TILT, 0, 0, 6.283);
+          ctx.stroke();
+        });
+
+        /* the path */
+        for (var i = 1; i < total; i++) {
+          var a = pts[i - 1], b = pts[i], on = i < lit;
+          ctx.strokeStyle = on ? "#5980a6" : "#2c455d";
+          ctx.globalAlpha = on ? 0.65 : 0.45;
+          ctx.setLineDash(on ? [] : [2, 5]);
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
+        ctx.setLineDash([]);
+
+        var nx = nextIndex();
+        for (var j = 0; j < total; j++) {
+          var p = pts[j];
+          if (j >= lit) {
+            ctx.globalAlpha = 0.5;
+            ctx.fillStyle = "#5980a6";
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 1.7 * p.k, 0, 6.283);
+            ctx.fill();
+            continue;
+          }
+          var hot = j === hover;
+          var tw = reduced ? 1 : 0.88 + Math.sin(t * 1.4 + stars[j].tw) * 0.12;
+          var rad = (hot ? 7 : 4.4) * p.k;
+          var hr = rad * 4.6;
+          ctx.globalCompositeOperation = "lighter";
+          ctx.globalAlpha = (hot ? 0.8 : 0.45) * tw;
+          ctx.drawImage(glow, p.x - hr, p.y - hr, hr * 2, hr * 2);
+          ctx.globalCompositeOperation = "source-over";
+          ctx.globalAlpha = tw;
+          ctx.fillStyle = "#94bce3";
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, rad, 0, 6.283);
+          ctx.fill();
+          ctx.fillStyle = "#e9edf1";
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, rad * 0.42, 0, 6.283);
+          ctx.fill();
+
+          if (seen(lessons[j])) {
+            ctx.strokeStyle = "#e9edf1";
+            ctx.globalAlpha = 0.6;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, rad + 3.5, 0, 6.283);
+            ctx.stroke();
+          }
+          if (j === nx) {
+            var pulse = reduced ? 0 : (t * 0.7) % 1;
+            ctx.strokeStyle = "#94bce3";
+            ctx.globalAlpha = 0.8 * (1 - pulse);
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, rad + 5 + pulse * 14, 0, 6.283);
+            ctx.stroke();
+          }
+
+          ctx.font = "10px ui-monospace, Consolas, monospace";
+          ctx.textAlign = "center";
+          ctx.fillStyle = "#e9edf1";
+          ctx.globalAlpha = hot || j === nx || j === 0 ? 0.95 : 0.4;
+          if ((W > 520 && lit <= 25) || (j + 1) % 5 === 0 || j === 0 || hot || j === nx) {
+            ctx.fillText(lessons[j].n, p.x, p.y - rad - 8);
+          }
+        }
+        ctx.globalAlpha = 1;
+        if (hover >= 0) moveTip();
+      }
+
+      function moveTip() {
+        var p = pts[hover];
+        var w = tip.offsetWidth, h = tip.offsetHeight;
+        var x = Math.max(8, Math.min(W - w - 8, p.x - w / 2));
+        var y = p.y + 20;
+        if (y + h > H - 8) y = p.y - h - 24;
+        tip.style.transform = "translate(" + Math.round(x) + "px," + Math.round(y) + "px)";
+      }
+
+      function show(i) {
+        if (i === hover) return;
+        hover = i;
+        cv.style.cursor = i >= 0 ? "pointer" : "default";
+        if (i >= 0) {
+          $("[data-tip-n]").textContent = "LESSON " + lessons[i].n + (seen(lessons[i]) ? " · READ" : "");
+          $("[data-tip-title]").textContent = lessons[i].title;
+          tip.href = lessons[i].href;
+          tip.hidden = false;
+        } else {
+          tip.hidden = true;
+        }
+        draw();
+      }
+
+      function pick(e) {
+        var r = cv.getBoundingClientRect();
+        var mx = e.clientX - r.left, my = e.clientY - r.top;
+        var best = -1, d2 = 24 * 24;
+        for (var i = 0; i < lessons.length; i++) {
+          var dx = pts[i].x - mx, dy = pts[i].y - my;
+          var d = dx * dx + dy * dy;
+          if (d < d2) { d2 = d; best = i; }
+        }
+        return best;
+      }
+
+      cv.addEventListener("pointermove", function (e) {
+        if (e.pointerType === "mouse") show(pick(e));
+      });
+      sky.addEventListener("pointerleave", function (e) {
+        if (e.pointerType === "mouse") show(-1);
+      });
+      /* A finger has no hover, so the first tap names the star and the second
+         opens it. A mouse has already read the name by the time it clicks. */
+      var armed = -1;
+      cv.addEventListener("pointerup", function (e) {
+        var i = pick(e);
+        if (i < 0) { armed = -1; show(-1); return; }
+        if (e.pointerType === "mouse" || armed === i) {
+          window.location.href = lessons[i].href;
+          return;
+        }
+        armed = i;
+        show(i);
+      });
+
+      var visible = true, last = 0, running = false;
+      function frame(now) {
+        if (!visible) { running = false; return; }
+        var dt = Math.min(48, now - (last || now));
+        last = now;
+        t += dt / 1000;
+        if (hover < 0) yaw += dt * 0.000045;
+        draw();
+        requestAnimationFrame(frame);
+      }
+      function run() {
+        if (reduced || running) return;
+        running = true;
+        last = 0;
+        requestAnimationFrame(frame);
+      }
+
+      size();
+      paint();
+      draw(); // a first frame that does not wait for rAF
+      window.addEventListener("resize", function () { size(); draw(); });
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (es) {
+          visible = es[0].isIntersecting;
+          if (visible) run();
+        }).observe(sky);
+      }
+      run();
+
+      /* Coming back with the back button restores the page from memory, with
+         the progress it had before the lesson was opened. */
+      window.addEventListener("pageshow", function (e) {
+        if (!e.persisted) return;
+        read = load();
+        paint();
+        filter();
+        draw();
+      });
+    })();
+  })();</script></main><footer class="foot" data-astro-cid-b5rvqjkb><div class="page" data-astro-cid-b5rvqjkb><div class="foot-grid" data-astro-cid-b5rvqjkb><div data-astro-cid-b5rvqjkb><div class="label" data-astro-cid-b5rvqjkb>CYBERNETIC INTERN</div><p class="tagline" data-astro-cid-b5rvqjkb>Security writing from someone who does the work. Incidents, vulnerabilities and defenses: explained plainly first, then in technical depth, with every claim cited to a primary source.</p></div><div class="links mono" data-astro-cid-b5rvqjkb><a href="/" data-astro-cid-b5rvqjkb>Portfolio</a><a href="/blog/" data-astro-cid-b5rvqjkb>All posts</a><a href="/blog/rss.xml" data-astro-cid-b5rvqjkb>RSS</a><a href="https://www.linkedin.com/in/shrey-lipare/" rel="me noopener" target="_blank" data-astro-cid-b5rvqjkb>LinkedIn</a></div></div><div class="colophon mono" data-astro-cid-b5rvqjkb>SHREYAS LIPARE · GCIH · CEH MASTER · © 2027</div></div></footer></body></html>

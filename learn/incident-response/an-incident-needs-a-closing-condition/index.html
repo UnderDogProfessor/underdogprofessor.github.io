@@ -1,0 +1,118 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-b5rvqjkb><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>An incident needs a closing condition | Cybernetic Intern</title><meta name="description" content="Incidents tend to end when people get tired. Agree early on what has to be true, then keep watching for the specific things that would reopen it."><meta name="author" content="Shreyas Lipare"><link rel="canonical" href="https://cyberneticsintern.com/learn/incident-response/an-incident-needs-a-closing-condition/"><meta property="og:type" content="article"><meta property="og:title" content="An incident needs a closing condition | Cybernetic Intern"><meta property="og:description" content="Incidents tend to end when people get tired. Agree early on what has to be true, then keep watching for the specific things that would reopen it."><meta property="og:url" content="https://cyberneticsintern.com/learn/incident-response/an-incident-needs-a-closing-condition/"><meta property="og:site_name" content="Cybernetic Intern"><meta property="og:image" content="https://cyberneticsintern.com/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Cybernetic Intern, Shreyas Lipare"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://cyberneticsintern.com/og.png"><meta property="article:published_time" content="2026-12-31T07:45:00.000Z"><meta name="theme-color" content="#06070a"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;: &quot;4486d41118e94aaf90ff3d30129572d4&quot;}"></script><link rel="alternate" type="application/rss+xml" title="Cybernetic Intern" href="/blog/rss.xml"><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","headline":"An incident needs a closing condition","description":"Incidents tend to end when people get tired. Agree early on what has to be true, then keep watching for the specific things that would reopen it.","url":"https://cyberneticsintern.com/learn/incident-response/an-incident-needs-a-closing-condition/","datePublished":"2026-12-31T07:45:00.000Z","educationalLevel":"foundation","about":"Incident Response","author":{"@type":"Person","name":"Shreyas Lipare"}}</script><link rel="stylesheet" href="/_astro/BlogBase.DHpy37xW.css"><link rel="stylesheet" href="/_astro/_slug_.Bt6W2UbA.css"></head><body data-astro-cid-b5rvqjkb><a class="skip" href="#main" data-astro-cid-b5rvqjkb>SKIP TO CONTENT</a><header class="bar" data-astro-cid-b5rvqjkb><div class="page inner" data-astro-cid-b5rvqjkb><a class="mono home" href="/" data-astro-cid-b5rvqjkb>← CYBERNETICSINTERN.COM</a><a class="mono brand" href="/blog/" data-astro-cid-b5rvqjkb>CYBERNETIC INTERN</a></div></header><main id="main" data-astro-cid-b5rvqjkb><div class="progress" aria-hidden="true" data-astro-cid-jh75pjse><i data-progress data-astro-cid-jh75pjse></i></div><header class="hero" data-astro-cid-jh75pjse><div class="page wrap" data-astro-cid-jh75pjse><a class="mono up" href="/learn/incident-response/" data-astro-cid-jh75pjse>← INCIDENT RESPONSE</a><div class="meta mono" data-astro-cid-jh75pjse><span class="of" data-astro-cid-jh75pjse>LESSON 20 OF 20</span><span data-astro-cid-jh75pjse>FOUNDATION</span><span data-astro-cid-jh75pjse>1 MIN READ</span><time datetime="2026-12-31T07:45:00.000Z" data-astro-cid-jh75pjse>December 31, 2026</time></div><h1 data-astro-cid-jh75pjse>An incident needs a closing condition</h1><p class="summary" data-astro-cid-jh75pjse>Incidents tend to end when people get tired. Agree early on what has to be true, then keep watching for the specific things that would reopen it.</p><div class="ticks" aria-hidden="true" data-astro-cid-jh75pjse><i class="on " data-tick="declaring-an-incident-is-a-decision" data-astro-cid-jh75pjse></i><i class="on " data-tick="the-first-question-is-how-many-hosts" data-astro-cid-jh75pjse></i><i class="on " data-tick="collect-in-order-of-volatility" data-astro-cid-jh75pjse></i><i class="on " data-tick="containment-costs-you-something" data-astro-cid-jh75pjse></i><i class="on " data-tick="hash-it-when-you-take-it" data-astro-cid-jh75pjse></i><i class="on " data-tick="a-file-has-more-than-one-timestamp" data-astro-cid-jh75pjse></i><i class="on " data-tick="your-own-response-leaves-artifacts" data-astro-cid-jh75pjse></i><i class="on " data-tick="a-clean-host-is-a-finding" data-astro-cid-jh75pjse></i><i class="on " data-tick="eradication-happens-all-at-once" data-astro-cid-jh75pjse></i><i class="on " data-tick="reimaging-does-not-rotate-a-credential" data-astro-cid-jh75pjse></i><i class="on " data-tick="discuss-it-where-they-cannot-read-it" data-astro-cid-jh75pjse></i><i class="on " data-tick="stop-the-logs-expiring-on-day-one" data-astro-cid-jh75pjse></i><i class="on " data-tick="a-file-on-disk-is-not-a-file-that-ran" data-astro-cid-jh75pjse></i><i class="on " data-tick="every-timeline-row-needs-a-source" data-astro-cid-jh75pjse></i><i class="on " data-tick="a-remote-logon-leaves-two-records" data-astro-cid-jh75pjse></i><i class="on " data-tick="a-deleted-file-can-leave-its-name-behind" data-astro-cid-jh75pjse></i><i class="on " data-tick="no-evidence-of-theft-needs-a-log-that-would-show-it" data-astro-cid-jh75pjse></i><i class="on " data-tick="every-containment-step-needs-an-undo" data-astro-cid-jh75pjse></i><i class="on " data-tick="a-backup-can-contain-the-intruder" data-astro-cid-jh75pjse></i><i class="on here" data-tick="an-incident-needs-a-closing-condition" data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i></div></div><span class="ghost" aria-hidden="true" data-astro-cid-jh75pjse>20</span></header><div class="page wrap layout" data-astro-cid-jh75pjse><nav class="rail" aria-label="Lessons in Incident Response" data-astro-cid-jh75pjse><div class="mono rail-head" data-astro-cid-jh75pjse>IN THIS DOMAIN</div><ol data-rail data-astro-cid-jh75pjse><li data-id="declaring-an-incident-is-a-decision" data-astro-cid-jh75pjse><a href="/learn/incident-response/declaring-an-incident-is-a-decision/" data-astro-cid-jh75pjse><span class="mono" data-astro-cid-jh75pjse>01</span><span data-astro-cid-jh75pjse>Declaring an incident is a decision</span></a></li><li data-id="the-first-question-is-how-many-hosts" data-astro-cid-jh75pjse><a href="/learn/incident-response/the-first-question-is-how-many-hosts/" data-astro-cid-jh75pjse><span class="mono" data-astro-cid-jh75pjse>02</span><span data-astro-cid-jh75pjse>The first question is how many hosts</span></a></li><li data-id="collect-in-order-of-volatility" data-astro-cid-jh75pjse><a href="/learn/incident-response/collect-in-order-of-volatility/" data-astro-cid-jh75pjse><span class="mono" data-astro-cid-jh75pjse>03</span><span data-astro-cid-jh75pjse>Collect in order of volatility</span></a></li><li data-id="containment-costs-you-something" data-astro-cid-jh75pjse><a href="/learn/incident-response/containment-costs-you-something/" data-astro-cid-jh75pjse><span class="mono" data-astro-cid-jh75pjse>04</span><span data-astro-cid-jh75pjse>Containment costs you something</span></a></li><li data-id="hash-it-when-you-take-it" data-astro-cid-jh75pjse><a href="/learn/incident-response/hash-it-when-you-take-it/" data-astro-cid-jh75pjse><span class="mono" data-astro-cid-jh75pjse>05</span><span data-astro-cid-jh75pjse>Hash it when you take it</span></a></li><li data-id="a-file-has-more-than-one-timestamp" data-astro-cid-jh75pjse><a href="/learn/incident-response/a-file-has-more-than-one-timestamp/" data-astro-cid-jh75pjse><span class="mono" data-astro-cid-jh75pjse>06</span><span data-astro-cid-jh75pjse>A file has more than one timestamp</span></a></li><li data-id="your-own-response-leaves-artifacts" data-astro-cid-jh75pjse><a href="/learn/incident-response/your-own-response-leaves-artifacts/" data-astro-cid-jh75pjse><span class="mono" data-astro-cid-jh75pjse>07</span><span data-astro-cid-jh75pjse>Your own response leaves artifacts</span></a></li><li data-id="a-clean-host-is-a-finding" data-astro-cid-jh75pjse><a href="/learn/incident-response/a-clean-host-is-a-finding/" data-astro-cid-jh75pjse><span class="mono" data-astro-cid-jh75pjse>08</span><span data-astro-cid-jh75pjse>A clean host is a finding</span></a></li><li data-id="eradication-happens-all-at-once" data-astro-cid-jh75pjse><a href="/learn/incident-response/eradication-happens-all-at-once/" data-astro-cid-jh75pjse><span class="mono" data-astro-cid-jh75pjse>09</span><span data-astro-cid-jh75pjse>Eradication happens all at once</span></a></li><li data-id="reimaging-does-not-rotate-a-credential" data-astro-cid-jh75pjse><a href="/learn/incident-response/reimaging-does-not-rotate-a-credential/" data-astro-cid-jh75pjse><span class="mono" data-astro-cid-jh75pjse>10</span><span data-astro-cid-jh75pjse>Reimaging does not rotate a credential</span></a></li><li data-id="discuss-it-where-they-cannot-read-it" data-astro-cid-jh75pjse><a href="/learn/incident-response/discuss-it-where-they-cannot-read-it/" data-astro-cid-jh75pjse><span class="mono" data-astro-cid-jh75pjse>11</span><span data-astro-cid-jh75pjse>Discuss it where they cannot read it</span></a></li><li data-id="stop-the-logs-expiring-on-day-one" data-astro-cid-jh75pjse><a href="/learn/incident-response/stop-the-logs-expiring-on-day-one/" data-astro-cid-jh75pjse><span class="mono" data-astro-cid-jh75pjse>12</span><span data-astro-cid-jh75pjse>Stop the logs expiring on day one</span></a></li><li data-id="a-file-on-disk-is-not-a-file-that-ran" data-astro-cid-jh75pjse><a href="/learn/incident-response/a-file-on-disk-is-not-a-file-that-ran/" data-astro-cid-jh75pjse><span class="mono" data-astro-cid-jh75pjse>13</span><span data-astro-cid-jh75pjse>A file on disk is not a file that ran</span></a></li><li data-id="every-timeline-row-needs-a-source" data-astro-cid-jh75pjse><a href="/learn/incident-response/every-timeline-row-needs-a-source/" data-astro-cid-jh75pjse><span class="mono" data-astro-cid-jh75pjse>14</span><span data-astro-cid-jh75pjse>Every timeline row needs a source</span></a></li><li data-id="a-remote-logon-leaves-two-records" data-astro-cid-jh75pjse><a href="/learn/incident-response/a-remote-logon-leaves-two-records/" data-astro-cid-jh75pjse><span class="mono" data-astro-cid-jh75pjse>15</span><span data-astro-cid-jh75pjse>A remote logon leaves two records</span></a></li><li data-id="a-deleted-file-can-leave-its-name-behind" data-astro-cid-jh75pjse><a href="/learn/incident-response/a-deleted-file-can-leave-its-name-behind/" data-astro-cid-jh75pjse><span class="mono" data-astro-cid-jh75pjse>16</span><span data-astro-cid-jh75pjse>A deleted file can leave its name behind</span></a></li><li data-id="no-evidence-of-theft-needs-a-log-that-would-show-it" data-astro-cid-jh75pjse><a href="/learn/incident-response/no-evidence-of-theft-needs-a-log-that-would-show-it/" data-astro-cid-jh75pjse><span class="mono" data-astro-cid-jh75pjse>17</span><span data-astro-cid-jh75pjse>No evidence of theft needs a log that would show it</span></a></li><li data-id="every-containment-step-needs-an-undo" data-astro-cid-jh75pjse><a href="/learn/incident-response/every-containment-step-needs-an-undo/" data-astro-cid-jh75pjse><span class="mono" data-astro-cid-jh75pjse>18</span><span data-astro-cid-jh75pjse>Every containment step needs an undo</span></a></li><li data-id="a-backup-can-contain-the-intruder" data-astro-cid-jh75pjse><a href="/learn/incident-response/a-backup-can-contain-the-intruder/" data-astro-cid-jh75pjse><span class="mono" data-astro-cid-jh75pjse>19</span><span data-astro-cid-jh75pjse>A backup can contain the intruder</span></a></li><li data-id="an-incident-needs-a-closing-condition" data-astro-cid-jh75pjse><a href="/learn/incident-response/an-incident-needs-a-closing-condition/" aria-current="page" data-astro-cid-jh75pjse><span class="mono" data-astro-cid-jh75pjse>20</span><span data-astro-cid-jh75pjse>An incident needs a closing condition</span></a></li></ol></nav><article class="entry" data-article data-astro-cid-jh75pjse><div class="prose" data-astro-cid-jh75pjse><p>Most incidents do not end. They fade. The daily call becomes every second day,
+somebody goes on leave, and one afternoon the ticket is closed because nothing
+has happened recently.</p>
+<p>Quiet is weak evidence. It is what success looks like, and it is what an actor
+waiting for you to lose interest looks like.</p>
+<p>A closing condition replaces the feeling with a test. Write it near the start,
+while nobody is tired yet. For example: the entry point is identified and closed,
+every known foothold is removed, exposed credentials are rotated, and the
+behaviors seen in this incident have been watched for over an agreed period
+without a match.</p>
+<p>That last part is where the value is. You now know how this actor behaves in your
+environment, which is more than any generic rule knows. Turn it into searches and
+run them on a schedule, by name, until the period ends.</p>
+<p>Some conditions may never be met. Perhaps the entry point cannot be found because
+the logs are gone. You can still close, as long as the record says so and someone
+with authority accepts it. An accepted gap is a decision. A forgotten one is a
+surprise.</p>
+<p>Open the last incident you closed. Find the sentence that says why it was safe to
+close it.</p>
+</div><section class="check" aria-labelledby="check-h" data-astro-cid-jh75pjse><h2 class="mono" id="check-h" data-astro-cid-jh75pjse>CHECK YOURSELF</h2><div class="check-body" data-check data-answer="The conditions set at the start are met, including a watch for the known behaviors" data-astro-cid-jh75pjse><p class="ask" data-astro-cid-jh75pjse>The hosts are rebuilt, credentials are rotated, and it has been quiet for three days. What is the strongest basis for closing the incident?</p><ul class="opts" data-astro-cid-jh75pjse><li data-astro-cid-jh75pjse><button type="button" data-opt value="The conditions set at the start are met, including a watch for the known behaviors" data-astro-cid-jh75pjse>The conditions set at the start are met, including a watch for the known behaviors</button></li><li data-astro-cid-jh75pjse><button type="button" data-opt value="Three quiet days have passed, which is longer than the actor was ever idle before" data-astro-cid-jh75pjse>Three quiet days have passed, which is longer than the actor was ever idle before</button></li><li data-astro-cid-jh75pjse><button type="button" data-opt value="All of the tasks on the response tracker have been completed and signed off" data-astro-cid-jh75pjse>All of the tasks on the response tracker have been completed and signed off</button></li><li data-astro-cid-jh75pjse><button type="button" data-opt value="The business has returned to normal and no user has reported a new problem" data-astro-cid-jh75pjse>The business has returned to normal and no user has reported a new problem</button></li></ul><p class="feedback mono" data-feedback role="status" aria-live="polite" data-astro-cid-jh75pjse></p><details class="reveal" data-reveal data-astro-cid-jh75pjse><summary data-astro-cid-jh75pjse>SHOW THE ANSWER</summary><div class="reveal-body" data-astro-cid-jh75pjse><p class="answer" data-astro-cid-jh75pjse><strong data-astro-cid-jh75pjse>The conditions set at the start are met, including a watch for the known behaviors</strong></p><p class="why" data-astro-cid-jh75pjse><strong data-astro-cid-jh75pjse>Why.</strong> Conditions written early were set by people who had not yet spent two weeks wanting to be finished, and a watch for the known behaviors is a test that could fail. Quiet is weaker than it looks, since it only counts if you would have noticed noise, and an actor who has just lost access has a reason to wait. A finished task list shows that the planned work was done, which is different from the plan having been enough. Normal business was probably true during the intrusion as well.</p></div></details></div></section><script>(function(){const readKey = "incident-response/an-incident-needs-a-closing-condition";
+
+      /**
+       * Mark this piece read, in this browser only.
+       *
+       * Marking on open rather than behind a button: an explicit control is
+       * more honest about what "read" means, and almost nobody clicks it, so
+       * the honest version records nothing. Reset lives on the domain page.
+       */
+      (function () {
+        var KEY = "ci:learn:read";
+        try {
+          var read = JSON.parse(localStorage.getItem(KEY) || "{}") || {};
+          read[readKey] = Date.now();
+          localStorage.setItem(KEY, JSON.stringify(read));
+        } catch (e) {
+          /* Private mode, or storage disabled. Nothing here is load-bearing. */
+        }
+      })();
+    })();</script><script>
+      /**
+       * Articles stay server-rendered; a self-test is an interactive control
+       * and is allowed to behave like one.
+       *
+       * Progressive enhancement: with scripting off the buttons are inert but
+       * "SHOW THE ANSWER" still works, so the question is never a dead end.
+       *
+       * The answer sits in a data attribute, so anyone reading source can find
+       * it. That is fine. This is a self-test, not an exam, and the only person
+       * a peek cheats is the reader.
+       */
+      document.querySelectorAll("[data-check]").forEach(function (box) {
+        var answer = box.getAttribute("data-answer");
+        var feedback = box.querySelector("[data-feedback]");
+        var reveal = box.querySelector("[data-reveal]");
+        var opts = box.querySelectorAll("[data-opt]");
+        var solved = false;
+
+        opts.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            if (solved || btn.disabled) return;
+
+            if (btn.value === answer) {
+              solved = true;
+              btn.classList.add("is-right");
+              feedback.textContent = "CORRECT";
+              feedback.className = "feedback mono is-right";
+              opts.forEach(function (o) {
+                o.disabled = true;
+              });
+              if (reveal) reveal.open = true;
+            } else {
+              btn.classList.add("is-wrong");
+              btn.disabled = true;
+              feedback.textContent = "NOT QUITE. TRY ANOTHER.";
+              feedback.className = "feedback mono is-wrong";
+            }
+          });
+        });
+      });
+    </script><section class="refs" data-astro-cid-jh75pjse><h2 class="mono" data-astro-cid-jh75pjse>REFERENCE</h2><ul data-astro-cid-jh75pjse><li data-astro-cid-jh75pjse><a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final" rel="noopener" target="_blank" data-astro-cid-jh75pjse>Incident Response Recommendations and Considerations for Cybersecurity Risk Management (SP 800-61 Rev. 3) ↗</a></li></ul></section><nav class="pager" aria-label="Previous and next lesson" data-astro-cid-jh75pjse><a class="prev" href="/learn/incident-response/a-backup-can-contain-the-intruder/" data-astro-cid-jh75pjse><span class="mono" data-astro-cid-jh75pjse>← LESSON 19</span><span class="pname" data-astro-cid-jh75pjse>A backup can contain the intruder</span></a><a class="next" href="/learn/networking/" data-astro-cid-jh75pjse><span class="mono" data-astro-cid-jh75pjse>LATEST IN THIS DOMAIN · NEXT DOMAIN →</span><span class="pname" data-astro-cid-jh75pjse>Networking Foundations</span><span class="psum" data-astro-cid-jh75pjse>TCP/IP, DNS, TLS, HTTP and routing, explained as a defender needs them rather than as a curriculum.</span></a></nav></article></div><script>(function(){const domainSlug = "incident-response";
+
+    (function () {
+      var read = {};
+      try {
+        read = JSON.parse(localStorage.getItem("ci:learn:read") || "{}") || {};
+      } catch (e) {}
+      function has(id) { return !!read[domainSlug + "/" + id]; }
+      document.querySelectorAll("[data-tick]").forEach(function (t) {
+        if (has(t.getAttribute("data-tick"))) t.classList.add("read");
+      });
+      var list = document.querySelector("[data-rail]");
+      list.querySelectorAll("li").forEach(function (li) {
+        if (has(li.getAttribute("data-id"))) li.classList.add("is-read");
+      });
+      /* Scrolls the rail only. scrollIntoView would move the page with it. */
+      var here = list.querySelector('[aria-current="page"]');
+      if (here) {
+        list.scrollTop +=
+          here.getBoundingClientRect().top - list.getBoundingClientRect().top -
+          list.clientHeight / 3;
+      }
+
+      var head = document.querySelector(".bar");
+      var bar = document.querySelector("[data-progress]");
+      var art = document.querySelector("[data-article] .prose");
+      function paint() {
+        var top = head ? head.getBoundingClientRect().height : 0;
+        document.documentElement.style.setProperty("--bar-h", Math.round(top) + "px");
+        var r = art.getBoundingClientRect();
+        var total = r.bottom + window.scrollY - window.innerHeight;
+        var done = total > 0 ? Math.min(1, window.scrollY / total) : 1;
+        bar.style.transform = "scaleX(" + done + ")";
+      }
+      window.addEventListener("scroll", paint, { passive: true });
+      window.addEventListener("resize", paint);
+      paint();
+    })();
+  })();</script></main><footer class="foot" data-astro-cid-b5rvqjkb><div class="page" data-astro-cid-b5rvqjkb><div class="foot-grid" data-astro-cid-b5rvqjkb><div data-astro-cid-b5rvqjkb><div class="label" data-astro-cid-b5rvqjkb>CYBERNETIC INTERN</div><p class="tagline" data-astro-cid-b5rvqjkb>Security writing from someone who does the work. Incidents, vulnerabilities and defenses: explained plainly first, then in technical depth, with every claim cited to a primary source.</p></div><div class="links mono" data-astro-cid-b5rvqjkb><a href="/" data-astro-cid-b5rvqjkb>Portfolio</a><a href="/blog/" data-astro-cid-b5rvqjkb>All posts</a><a href="/blog/rss.xml" data-astro-cid-b5rvqjkb>RSS</a><a href="https://www.linkedin.com/in/shrey-lipare/" rel="me noopener" target="_blank" data-astro-cid-b5rvqjkb>LinkedIn</a></div></div><div class="colophon mono" data-astro-cid-b5rvqjkb>SHREYAS LIPARE · GCIH · CEH MASTER · © 2027</div></div></footer></body></html>

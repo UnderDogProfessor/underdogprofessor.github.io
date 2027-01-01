@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-b5rvqjkb><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Every timeline row needs a source | Cybernetic Intern</title><meta name="description" content="A timeline mixes things you observed with things you concluded. Unless each row says which it is, readers will treat both as fact."><meta name="author" content="Shreyas Lipare"><link rel="canonical" href="https://cyberneticsintern.com/learn/incident-response/every-timeline-row-needs-a-source/"><meta property="og:type" content="article"><meta property="og:title" content="Every timeline row needs a source | Cybernetic Intern"><meta property="og:description" content="A timeline mixes things you observed with things you concluded. Unless each row says which it is, readers will treat both as fact."><meta property="og:url" content="https://cyberneticsintern.com/learn/incident-response/every-timeline-row-needs-a-source/"><meta property="og:site_name" content="Cybernetic Intern"><meta property="og:image" content="https://cyberneticsintern.com/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Cybernetic Intern, Shreyas Lipare"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://cyberneticsintern.com/og.png"><meta property="article:published_time" content="2026-12-31T07:15:00.000Z"><meta name="theme-color" content="#06070a"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;: &quot;4486d41118e94aaf90ff3d30129572d4&quot;}"></script><link rel="alternate" type="application/rss+xml" title="Cybernetic Intern" href="/blog/rss.xml"><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","headline":"Every timeline row needs a source","description":"A timeline mixes things you observed with things you concluded. Unless each row says which it is, readers will treat both as fact.","url":"https://cyberneticsintern.com/learn/incident-response/every-timeline-row-needs-a-source/","datePublished":"2026-12-31T07:15:00.000Z","educationalLevel":"foundation","about":"Incident Response","author":{"@type":"Person","name":"Shreyas Lipare"}}</script><link rel="stylesheet" href="/_astro/BlogBase.DHpy37xW.css"><link rel="stylesheet" href="/_astro/_slug_.Bt6W2UbA.css"></head><body data-astro-cid-b5rvqjkb><a class="skip" href="#main" data-astro-cid-b5rvqjkb>SKIP TO CONTENT</a><header class="bar" data-astro-cid-b5rvqjkb><div class="page inner" data-astro-cid-b5rvqjkb><a class="mono home" href="/" data-astro-cid-b5rvqjkb>← CYBERNETICSINTERN.COM</a><a class="mono brand" href="/blog/" data-astro-cid-b5rvqjkb>CYBERNETIC INTERN</a></div></header><main id="main" data-astro-cid-b5rvqjkb><div class="progress" aria-hidden="true" data-astro-cid-jh75pjse><i data-progress data-astro-cid-jh75pjse></i></div><header class="hero" data-astro-cid-jh75pjse><div class="page wrap" data-astro-cid-jh75pjse><a class="mono up" href="/learn/incident-response/" data-astro-cid-jh75pjse>← INCIDENT RESPONSE</a><div class="meta mono" data-astro-cid-jh75pjse><span class="of" data-astro-cid-jh75pjse>LESSON 14 OF 20</span><span data-astro-cid-jh75pjse>FOUNDATION</span><span data-astro-cid-jh75pjse>1 MIN READ</span><time datetime="2026-12-31T07:15:00.000Z" data-astro-cid-jh75pjse>December 31, 2026</time></div><h1 data-astro-cid-jh75pjse>Every timeline row needs a source</h1><p class="summary" data-astro-cid-jh75pjse>A timeline mixes things you observed with things you concluded. Unless each row says which it is, readers will treat both as fact.</p><div class="ticks" aria-hidden="true" data-astro-cid-jh75pjse><i class="on " data-tick="declaring-an-incident-is-a-decision" data-astro-cid-jh75pjse></i><i class="on " data-tick="the-first-question-is-how-many-hosts" data-astro-cid-jh75pjse></i><i class="on " data-tick="collect-in-order-of-volatility" data-astro-cid-jh75pjse></i><i class="on " data-tick="containment-costs-you-something" data-astro-cid-jh75pjse></i><i class="on " data-tick="hash-it-when-you-take-it" data-astro-cid-jh75pjse></i><i class="on " data-tick="a-file-has-more-than-one-timestamp" data-astro-cid-jh75pjse></i><i class="on " data-tick="your-own-response-leaves-artifacts" data-astro-cid-jh75pjse></i><i class="on " data-tick="a-clean-host-is-a-finding" data-astro-cid-jh75pjse></i><i class="on " data-tick="eradication-happens-all-at-once" data-astro-cid-jh75pjse></i><i class="on " data-tick="reimaging-does-not-rotate-a-credential" data-astro-cid-jh75pjse></i><i class="on " data-tick="discuss-it-where-they-cannot-read-it" data-astro-cid-jh75pjse></i><i class="on " data-tick="stop-the-logs-expiring-on-day-one" data-astro-cid-jh75pjse></i><i class="on " data-tick="a-file-on-disk-is-not-a-file-that-ran" data-astro-cid-jh75pjse></i><i class="on here" data-tick="every-timeline-row-needs-a-source" data-astro-cid-jh75pjse></i><i class="on " data-tick="a-remote-logon-leaves-two-records" data-astro-cid-jh75pjse></i><i class="on " data-tick="a-deleted-file-can-leave-its-name-behind" data-astro-cid-jh75pjse></i><i class="on " data-tick="no-evidence-of-theft-needs-a-log-that-would-show-it" data-astro-cid-jh75pjse></i><i class="on " data-tick="every-containment-step-needs-an-undo" data-astro-cid-jh75pjse></i><i class="on " data-tick="a-backup-can-contain-the-intruder" data-astro-cid-jh75pjse></i><i class="on " data-tick="an-incident-needs-a-closing-condition" data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i><i class=" " data-astro-cid-jh75pjse></i></div></div><span class="ghost" aria-hidden="true" data-astro-cid-jh75pjse>14</span></header><div class="page wrap layout" data-astro-cid-jh75pjse><nav class="rail" aria-label="Lessons in Incident Response" data-astro-cid-jh75pjse><div class="mono rail-head" data-astro-cid-jh75pjse>IN THIS DOMAIN</div><ol data-rail data-astro-cid-jh75pjse><li data-id="declaring-an-incident-is-a-decision" data-astro-cid-jh75pjse><a href="/learn/incident-response/declaring-an-incident-is-a-decision/" data-astro-cid-jh75pjse><span class="mono" data-astro-cid-jh75pjse>01</span><span data-astro-cid-jh75pjse>Declaring an incident is a decision</span></a></li><li data-id="the-first-question-is-how-many-hosts" data-astro-cid-jh75pjse><a href="/learn/incident-response/the-first-question-is-how-many-hosts/" data-astro-cid-jh75pjse><span class="mono" data-astro-cid-jh75pjse>02</span><span data-astro-cid-jh75pjse>The first question is how many hosts</span></a></li><li data-id="collect-in-order-of-volatility" data-astro-cid-jh75pjse><a href="/learn/incident-response/collect-in-order-of-volatility/" data-astro-cid-jh75pjse><span class="mono" data-astro-cid-jh75pjse>03</span><span data-astro-cid-jh75pjse>Collect in order of volatility</span></a></li><li data-id="containment-costs-you-something" data-astro-cid-jh75pjse><a href="/learn/incident-response/containment-costs-you-something/" data-astro-cid-jh75pjse><span class="mono" data-astro-cid-jh75pjse>04</span><span data-astro-cid-jh75pjse>Containment costs you something</span></a></li><li data-id="hash-it-when-you-take-it" data-astro-cid-jh75pjse><a href="/learn/incident-response/hash-it-when-you-take-it/" data-astro-cid-jh75pjse><span class="mono" data-astro-cid-jh75pjse>05</span><span data-astro-cid-jh75pjse>Hash it when you take it</span></a></li><li data-id="a-file-has-more-than-one-timestamp" data-astro-cid-jh75pjse><a href="/learn/incident-response/a-file-has-more-than-one-timestamp/" data-astro-cid-jh75pjse><span class="mono" data-astro-cid-jh75pjse>06</span><span data-astro-cid-jh75pjse>A file has more than one timestamp</span></a></li><li data-id="your-own-response-leaves-artifacts" data-astro-cid-jh75pjse><a href="/learn/incident-response/your-own-response-leaves-artifacts/" data-astro-cid-jh75pjse><span class="mono" data-astro-cid-jh75pjse>07</span><span data-astro-cid-jh75pjse>Your own response leaves artifacts</span></a></li><li data-id="a-clean-host-is-a-finding" data-astro-cid-jh75pjse><a href="/learn/incident-response/a-clean-host-is-a-finding/" data-astro-cid-jh75pjse><span class="mono" data-astro-cid-jh75pjse>08</span><span data-astro-cid-jh75pjse>A clean host is a finding</span></a></li><li data-id="eradication-happens-all-at-once" data-astro-cid-jh75pjse><a href="/learn/incident-response/eradication-happens-all-at-once/" data-astro-cid-jh75pjse><span class="mono" data-astro-cid-jh75pjse>09</span><span data-astro-cid-jh75pjse>Eradication happens all at once</span></a></li><li data-id="reimaging-does-not-rotate-a-credential" data-astro-cid-jh75pjse><a href="/learn/incident-response/reimaging-does-not-rotate-a-credential/" data-astro-cid-jh75pjse><span class="mono" data-astro-cid-jh75pjse>10</span><span data-astro-cid-jh75pjse>Reimaging does not rotate a credential</span></a></li><li data-id="discuss-it-where-they-cannot-read-it" data-astro-cid-jh75pjse><a href="/learn/incident-response/discuss-it-where-they-cannot-read-it/" data-astro-cid-jh75pjse><span class="mono" data-astro-cid-jh75pjse>11</span><span data-astro-cid-jh75pjse>Discuss it where they cannot read it</span></a></li><li data-id="stop-the-logs-expiring-on-day-one" data-astro-cid-jh75pjse><a href="/learn/incident-response/stop-the-logs-expiring-on-day-one/" data-astro-cid-jh75pjse><span class="mono" data-astro-cid-jh75pjse>12</span><span data-astro-cid-jh75pjse>Stop the logs expiring on day one</span></a></li><li data-id="a-file-on-disk-is-not-a-file-that-ran" data-astro-cid-jh75pjse><a href="/learn/incident-response/a-file-on-disk-is-not-a-file-that-ran/" data-astro-cid-jh75pjse><span class="mono" data-astro-cid-jh75pjse>13</span><span data-astro-cid-jh75pjse>A file on disk is not a file that ran</span></a></li><li data-id="every-timeline-row-needs-a-source" data-astro-cid-jh75pjse><a href="/learn/incident-response/every-timeline-row-needs-a-source/" aria-current="page" data-astro-cid-jh75pjse><span class="mono" data-astro-cid-jh75pjse>14</span><span data-astro-cid-jh75pjse>Every timeline row needs a source</span></a></li><li data-id="a-remote-logon-leaves-two-records" data-astro-cid-jh75pjse><a href="/learn/incident-response/a-remote-logon-leaves-two-records/" data-astro-cid-jh75pjse><span class="mono" data-astro-cid-jh75pjse>15</span><span data-astro-cid-jh75pjse>A remote logon leaves two records</span></a></li><li data-id="a-deleted-file-can-leave-its-name-behind" data-astro-cid-jh75pjse><a href="/learn/incident-response/a-deleted-file-can-leave-its-name-behind/" data-astro-cid-jh75pjse><span class="mono" data-astro-cid-jh75pjse>16</span><span data-astro-cid-jh75pjse>A deleted file can leave its name behind</span></a></li><li data-id="no-evidence-of-theft-needs-a-log-that-would-show-it" data-astro-cid-jh75pjse><a href="/learn/incident-response/no-evidence-of-theft-needs-a-log-that-would-show-it/" data-astro-cid-jh75pjse><span class="mono" data-astro-cid-jh75pjse>17</span><span data-astro-cid-jh75pjse>No evidence of theft needs a log that would show it</span></a></li><li data-id="every-containment-step-needs-an-undo" data-astro-cid-jh75pjse><a href="/learn/incident-response/every-containment-step-needs-an-undo/" data-astro-cid-jh75pjse><span class="mono" data-astro-cid-jh75pjse>18</span><span data-astro-cid-jh75pjse>Every containment step needs an undo</span></a></li><li data-id="a-backup-can-contain-the-intruder" data-astro-cid-jh75pjse><a href="/learn/incident-response/a-backup-can-contain-the-intruder/" data-astro-cid-jh75pjse><span class="mono" data-astro-cid-jh75pjse>19</span><span data-astro-cid-jh75pjse>A backup can contain the intruder</span></a></li><li data-id="an-incident-needs-a-closing-condition" data-astro-cid-jh75pjse><a href="/learn/incident-response/an-incident-needs-a-closing-condition/" data-astro-cid-jh75pjse><span class="mono" data-astro-cid-jh75pjse>20</span><span data-astro-cid-jh75pjse>An incident needs a closing condition</span></a></li></ol></nav><article class="entry" data-article data-astro-cid-jh75pjse><div class="prose" data-astro-cid-jh75pjse><p>A timeline row has two parts, and most teams write only one of them.</p>
+<p>The first part is what a record says. At 02:14 a service account logged on to the
+file server, according to that server’s Security log. The second is what you make
+of it. That was probably the attacker, because the account had never logged on
+there before.</p>
+<p>Written as “attacker logged on to file server”, the two fuse. The row looks like
+an observation. Somebody copies it into a summary, the summary goes to a manager,
+and a guess made at three in the morning is now what happened.</p>
+<p>The trouble arrives when the guess turns out wrong. Perhaps a backup job had been
+moved that evening. With no source on the row, nobody can tell which parts of the
+timeline rested on that assumption, so all of it has to be checked again.</p>
+<p>Four columns are enough: time with its zone, what was observed, where it was
+recorded, and what you think it means. Leave the last one blank when you do not
+know. A blank is honest, and it shows the next person where to work.</p>
+<p>Take the last timeline your team produced and try to trace five rows back to a
+log. Count how many you can.</p>
+</div><section class="check" aria-labelledby="check-h" data-astro-cid-jh75pjse><h2 class="mono" id="check-h" data-astro-cid-jh75pjse>CHECK YOURSELF</h2><div class="check-body" data-check data-answer="Record the logon and its log source, then put the attribution in its own field" data-astro-cid-jh75pjse><p class="ask" data-astro-cid-jh75pjse>A timeline row reads: 02:14, attacker logged on to the file server. The only evidence is a successful logon by a service account. What is the best fix?</p><ul class="opts" data-astro-cid-jh75pjse><li data-astro-cid-jh75pjse><button type="button" data-opt value="Add the word &quot;likely&quot; before attacker, so readers can see it is uncertain" data-astro-cid-jh75pjse>Add the word &quot;likely&quot; before attacker, so readers can see it is uncertain</button></li><li data-astro-cid-jh75pjse><button type="button" data-opt value="Remove the row until there is proof of who was using the service account" data-astro-cid-jh75pjse>Remove the row until there is proof of who was using the service account</button></li><li data-astro-cid-jh75pjse><button type="button" data-opt value="Mark the row low confidence and leave its wording as the analyst wrote it" data-astro-cid-jh75pjse>Mark the row low confidence and leave its wording as the analyst wrote it</button></li><li data-astro-cid-jh75pjse><button type="button" data-opt value="Record the logon and its log source, then put the attribution in its own field" data-astro-cid-jh75pjse>Record the logon and its log source, then put the attribution in its own field</button></li></ul><p class="feedback mono" data-feedback role="status" aria-live="polite" data-astro-cid-jh75pjse></p><details class="reveal" data-reveal data-astro-cid-jh75pjse><summary data-astro-cid-jh75pjse>SHOW THE ANSWER</summary><div class="reveal-body" data-astro-cid-jh75pjse><p class="answer" data-astro-cid-jh75pjse><strong data-astro-cid-jh75pjse>Record the logon and its log source, then put the attribution in its own field</strong></p><p class="why" data-astro-cid-jh75pjse><strong data-astro-cid-jh75pjse>Why.</strong> The row contains one fact and one conclusion, and they deserve different treatment. The logon is solid and will still be true if the theory changes. Who was behind it is a judgment that may be revised next week. Adding likely, or a low confidence tag, puts doubt on the whole row, including the part you can prove. Deleting it throws away a real event because the explanation is incomplete. Splitting it means a later correction edits one field and leaves the record alone.</p></div></details></div></section><script>(function(){const readKey = "incident-response/every-timeline-row-needs-a-source";
+
+      /**
+       * Mark this piece read, in this browser only.
+       *
+       * Marking on open rather than behind a button: an explicit control is
+       * more honest about what "read" means, and almost nobody clicks it, so
+       * the honest version records nothing. Reset lives on the domain page.
+       */
+      (function () {
+        var KEY = "ci:learn:read";
+        try {
+          var read = JSON.parse(localStorage.getItem(KEY) || "{}") || {};
+          read[readKey] = Date.now();
+          localStorage.setItem(KEY, JSON.stringify(read));
+        } catch (e) {
+          /* Private mode, or storage disabled. Nothing here is load-bearing. */
+        }
+      })();
+    })();</script><script>
+      /**
+       * Articles stay server-rendered; a self-test is an interactive control
+       * and is allowed to behave like one.
+       *
+       * Progressive enhancement: with scripting off the buttons are inert but
+       * "SHOW THE ANSWER" still works, so the question is never a dead end.
+       *
+       * The answer sits in a data attribute, so anyone reading source can find
+       * it. That is fine. This is a self-test, not an exam, and the only person
+       * a peek cheats is the reader.
+       */
+      document.querySelectorAll("[data-check]").forEach(function (box) {
+        var answer = box.getAttribute("data-answer");
+        var feedback = box.querySelector("[data-feedback]");
+        var reveal = box.querySelector("[data-reveal]");
+        var opts = box.querySelectorAll("[data-opt]");
+        var solved = false;
+
+        opts.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            if (solved || btn.disabled) return;
+
+            if (btn.value === answer) {
+              solved = true;
+              btn.classList.add("is-right");
+              feedback.textContent = "CORRECT";
+              feedback.className = "feedback mono is-right";
+              opts.forEach(function (o) {
+                o.disabled = true;
+              });
+              if (reveal) reveal.open = true;
+            } else {
+              btn.classList.add("is-wrong");
+              btn.disabled = true;
+              feedback.textContent = "NOT QUITE. TRY ANOTHER.";
+              feedback.className = "feedback mono is-wrong";
+            }
+          });
+        });
+      });
+    </script><nav class="pager" aria-label="Previous and next lesson" data-astro-cid-jh75pjse><a class="prev" href="/learn/incident-response/a-file-on-disk-is-not-a-file-that-ran/" data-astro-cid-jh75pjse><span class="mono" data-astro-cid-jh75pjse>← LESSON 13</span><span class="pname" data-astro-cid-jh75pjse>A file on disk is not a file that ran</span></a><a class="next" href="/learn/incident-response/a-remote-logon-leaves-two-records/" data-astro-cid-jh75pjse><span class="mono" data-astro-cid-jh75pjse>NEXT · LESSON 15 →</span><span class="pname" data-astro-cid-jh75pjse>A remote logon leaves two records</span><span class="psum" data-astro-cid-jh75pjse>The machine that was reached records the logon. The machine it came from keeps different traces, and those point to the next host to check.</span></a></nav></article></div><script>(function(){const domainSlug = "incident-response";
+
+    (function () {
+      var read = {};
+      try {
+        read = JSON.parse(localStorage.getItem("ci:learn:read") || "{}") || {};
+      } catch (e) {}
+      function has(id) { return !!read[domainSlug + "/" + id]; }
+      document.querySelectorAll("[data-tick]").forEach(function (t) {
+        if (has(t.getAttribute("data-tick"))) t.classList.add("read");
+      });
+      var list = document.querySelector("[data-rail]");
+      list.querySelectorAll("li").forEach(function (li) {
+        if (has(li.getAttribute("data-id"))) li.classList.add("is-read");
+      });
+      /* Scrolls the rail only. scrollIntoView would move the page with it. */
+      var here = list.querySelector('[aria-current="page"]');
+      if (here) {
+        list.scrollTop +=
+          here.getBoundingClientRect().top - list.getBoundingClientRect().top -
+          list.clientHeight / 3;
+      }
+
+      var head = document.querySelector(".bar");
+      var bar = document.querySelector("[data-progress]");
+      var art = document.querySelector("[data-article] .prose");
+      function paint() {
+        var top = head ? head.getBoundingClientRect().height : 0;
+        document.documentElement.style.setProperty("--bar-h", Math.round(top) + "px");
+        var r = art.getBoundingClientRect();
+        var total = r.bottom + window.scrollY - window.innerHeight;
+        var done = total > 0 ? Math.min(1, window.scrollY / total) : 1;
+        bar.style.transform = "scaleX(" + done + ")";
+      }
+      window.addEventListener("scroll", paint, { passive: true });
+      window.addEventListener("resize", paint);
+      paint();
+    })();
+  })();</script></main><footer class="foot" data-astro-cid-b5rvqjkb><div class="page" data-astro-cid-b5rvqjkb><div class="foot-grid" data-astro-cid-b5rvqjkb><div data-astro-cid-b5rvqjkb><div class="label" data-astro-cid-b5rvqjkb>CYBERNETIC INTERN</div><p class="tagline" data-astro-cid-b5rvqjkb>Security writing from someone who does the work. Incidents, vulnerabilities and defenses: explained plainly first, then in technical depth, with every claim cited to a primary source.</p></div><div class="links mono" data-astro-cid-b5rvqjkb><a href="/" data-astro-cid-b5rvqjkb>Portfolio</a><a href="/blog/" data-astro-cid-b5rvqjkb>All posts</a><a href="/blog/rss.xml" data-astro-cid-b5rvqjkb>RSS</a><a href="https://www.linkedin.com/in/shrey-lipare/" rel="me noopener" target="_blank" data-astro-cid-b5rvqjkb>LinkedIn</a></div></div><div class="colophon mono" data-astro-cid-b5rvqjkb>SHREYAS LIPARE · GCIH · CEH MASTER · © 2027</div></div></footer></body></html>

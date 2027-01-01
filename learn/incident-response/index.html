@@ -1,0 +1,351 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-b5rvqjkb><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Incident Response | Cybernetic Intern</title><meta name="description" content="Triage, containment decisions, evidence handling, timelines, and the host and network artifacts that answer questions."><meta name="author" content="Shreyas Lipare"><link rel="canonical" href="https://cyberneticsintern.com/learn/incident-response/"><meta property="og:type" content="website"><meta property="og:title" content="Incident Response | Cybernetic Intern"><meta property="og:description" content="Triage, containment decisions, evidence handling, timelines, and the host and network artifacts that answer questions."><meta property="og:url" content="https://cyberneticsintern.com/learn/incident-response/"><meta property="og:site_name" content="Cybernetic Intern"><meta property="og:image" content="https://cyberneticsintern.com/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Cybernetic Intern, Shreyas Lipare"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://cyberneticsintern.com/og.png"><meta name="theme-color" content="#06070a"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;: &quot;4486d41118e94aaf90ff3d30129572d4&quot;}"></script><link rel="alternate" type="application/rss+xml" title="Cybernetic Intern" href="/blog/rss.xml"><link rel="stylesheet" href="/_astro/BlogBase.DHpy37xW.css"><link rel="stylesheet" href="/_astro/index.D6nBT0qt.css"></head><body data-astro-cid-b5rvqjkb><a class="skip" href="#main" data-astro-cid-b5rvqjkb>SKIP TO CONTENT</a><header class="bar" data-astro-cid-b5rvqjkb><div class="page inner" data-astro-cid-b5rvqjkb><a class="mono home" href="/" data-astro-cid-b5rvqjkb>← CYBERNETICSINTERN.COM</a><a class="mono brand" href="/blog/" data-astro-cid-b5rvqjkb>CYBERNETIC INTERN</a></div></header><main id="main" data-astro-cid-b5rvqjkb><section class="hero" data-astro-cid-5tl5wkb7><div class="page hero-grid" data-astro-cid-5tl5wkb7><div class="intro" data-astro-cid-5tl5wkb7><a class="mono back" href="/learn/" data-astro-cid-5tl5wkb7>← DOMAIN MAP</a><div class="kicker mono" data-astro-cid-5tl5wkb7><span data-astro-cid-5tl5wkb7>DOMAIN 03 / 10</span><span class="state" data-astro-cid-5tl5wkb7>IN PROGRESS</span></div><h1 data-astro-cid-5tl5wkb7>Incident Response</h1><p class="blurb" data-astro-cid-5tl5wkb7>Triage, containment decisions, evidence handling, timelines, and the host and network artifacts that answer questions.</p><dl class="stats" data-astro-cid-5tl5wkb7><div data-astro-cid-5tl5wkb7><dt class="mono" data-astro-cid-5tl5wkb7>PUBLISHED</dt><dd data-astro-cid-5tl5wkb7>20<small data-astro-cid-5tl5wkb7>/50</small></dd></div><div data-astro-cid-5tl5wkb7><dt class="mono" data-astro-cid-5tl5wkb7>FOUNDATION</dt><dd data-astro-cid-5tl5wkb7>13</dd></div><div data-astro-cid-5tl5wkb7><dt class="mono" data-astro-cid-5tl5wkb7>PRACTITIONER</dt><dd data-astro-cid-5tl5wkb7>7</dd></div></dl><div class="ticks" aria-hidden="true" data-astro-cid-5tl5wkb7><i class="on" data-tick="0" data-astro-cid-5tl5wkb7></i><i class="on" data-tick="1" data-astro-cid-5tl5wkb7></i><i class="on" data-tick="2" data-astro-cid-5tl5wkb7></i><i class="on" data-tick="3" data-astro-cid-5tl5wkb7></i><i class="on" data-tick="4" data-astro-cid-5tl5wkb7></i><i class="on" data-tick="5" data-astro-cid-5tl5wkb7></i><i class="on" data-tick="6" data-astro-cid-5tl5wkb7></i><i class="on" data-tick="7" data-astro-cid-5tl5wkb7></i><i class="on" data-tick="8" data-astro-cid-5tl5wkb7></i><i class="on" data-tick="9" data-astro-cid-5tl5wkb7></i><i class="on" data-tick="10" data-astro-cid-5tl5wkb7></i><i class="on" data-tick="11" data-astro-cid-5tl5wkb7></i><i class="on" data-tick="12" data-astro-cid-5tl5wkb7></i><i class="on" data-tick="13" data-astro-cid-5tl5wkb7></i><i class="on" data-tick="14" data-astro-cid-5tl5wkb7></i><i class="on" data-tick="15" data-astro-cid-5tl5wkb7></i><i class="on" data-tick="16" data-astro-cid-5tl5wkb7></i><i class="on" data-tick="17" data-astro-cid-5tl5wkb7></i><i class="on" data-tick="18" data-astro-cid-5tl5wkb7></i><i class="on" data-tick="19" data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i><i class data-astro-cid-5tl5wkb7></i></div><div class="actions" data-astro-cid-5tl5wkb7><a class="go" href="/learn/incident-response/declaring-an-incident-is-a-decision/" data-go data-astro-cid-5tl5wkb7><span class="mono" data-go-label data-astro-cid-5tl5wkb7>START AT 01</span><span class="go-title" data-go-title data-astro-cid-5tl5wkb7>Declaring an incident is a decision</span></a><a class="alt mono" href="#practice" data-astro-cid-5tl5wkb7>PRACTICE IN THE RANGE ↓</a></div><p class="mono yours" data-yours hidden data-astro-cid-5tl5wkb7><span data-yours-count data-astro-cid-5tl5wkb7></span><button type="button" data-yours-reset data-astro-cid-5tl5wkb7>CLEAR</button></p></div><div class="sky" data-sky data-astro-cid-5tl5wkb7><canvas data-field aria-hidden="true" data-astro-cid-5tl5wkb7></canvas><a class="tip" data-tip href="#" tabindex="-1" hidden data-astro-cid-5tl5wkb7><span class="mono" data-tip-n data-astro-cid-5tl5wkb7></span><span class="tip-title" data-tip-title data-astro-cid-5tl5wkb7></span></a><p class="mono legend" aria-hidden="true" data-astro-cid-5tl5wkb7>EACH LIT STAR IS A LESSON · SELECT ONE TO OPEN IT</p></div></div></section><div class="library" data-astro-cid-5tl5wkb7><div class="tools" data-tools data-astro-cid-5tl5wkb7><div class="page tools-in" data-astro-cid-5tl5wkb7><label class="search" data-astro-cid-5tl5wkb7><span class="sr" data-astro-cid-5tl5wkb7>Search the lessons in Incident Response</span><input type="search" placeholder="Search these lessons" data-q autocomplete="off" data-astro-cid-5tl5wkb7></label><div class="chips mono" role="group" aria-label="Filter lessons" data-astro-cid-5tl5wkb7><button type="button" data-level="all" aria-pressed="true" data-astro-cid-5tl5wkb7>ALL</button><button type="button" data-level="foundation" aria-pressed="false" data-astro-cid-5tl5wkb7>FOUNDATION</button><button type="button" data-level="practitioner" aria-pressed="false" data-astro-cid-5tl5wkb7>PRACTITIONER</button><button type="button" data-unread aria-pressed="false" data-astro-cid-5tl5wkb7>UNREAD</button></div><span class="mono shown" aria-live="polite" data-shown data-astro-cid-5tl5wkb7>20 LESSONS</span></div></div><div class="page" data-astro-cid-5tl5wkb7><section class="group" data-group aria-label="Lessons 01 to 10" data-astro-cid-5tl5wkb7><h2 class="mono" data-astro-cid-5tl5wkb7><span data-astro-cid-5tl5wkb7>01 – 10</span><span class="rule" data-astro-cid-5tl5wkb7></span><span data-group-read data-astro-cid-5tl5wkb7></span></h2><ol class="lessons" data-astro-cid-5tl5wkb7><li data-lesson="declaring-an-incident-is-a-decision" data-kind="foundation" data-text="declaring an incident is a decision a confirmed alert does not become an incident by itself. somebody declares it, and that declaration is what authorizes the response." data-astro-cid-5tl5wkb7><a href="/learn/incident-response/declaring-an-incident-is-a-decision/" data-astro-cid-5tl5wkb7><span class="num" aria-hidden="true" data-astro-cid-5tl5wkb7>01</span><span class="body" data-astro-cid-5tl5wkb7><span class="ltitle" data-astro-cid-5tl5wkb7>Declaring an incident is a decision</span><span class="lsum" data-astro-cid-5tl5wkb7>A confirmed alert does not become an incident by itself. Somebody declares it, and that declaration is what authorizes the response.</span><span class="meta mono" data-astro-cid-5tl5wkb7><span class="lv foundation" data-astro-cid-5tl5wkb7>FOUNDATION</span><span class="readmark" data-astro-cid-5tl5wkb7>✓ READ</span></span></span></a></li><li data-lesson="the-first-question-is-how-many-hosts" data-kind="foundation" data-text="the first question is how many hosts scope decides containment, credential resets, notification and cost. malware identification decides almost nothing in the first hour." data-astro-cid-5tl5wkb7><a href="/learn/incident-response/the-first-question-is-how-many-hosts/" data-astro-cid-5tl5wkb7><span class="num" aria-hidden="true" data-astro-cid-5tl5wkb7>02</span><span class="body" data-astro-cid-5tl5wkb7><span class="ltitle" data-astro-cid-5tl5wkb7>The first question is how many hosts</span><span class="lsum" data-astro-cid-5tl5wkb7>Scope decides containment, credential resets, notification and cost. Malware identification decides almost nothing in the first hour.</span><span class="meta mono" data-astro-cid-5tl5wkb7><span class="lv foundation" data-astro-cid-5tl5wkb7>FOUNDATION</span><span class="readmark" data-astro-cid-5tl5wkb7>✓ READ</span></span></span></a></li><li data-lesson="collect-in-order-of-volatility" data-kind="foundation" data-text="collect in order of volatility some evidence disappears the moment a host is touched. collection order follows how long each source survives, not how easy it is to grab." data-astro-cid-5tl5wkb7><a href="/learn/incident-response/collect-in-order-of-volatility/" data-astro-cid-5tl5wkb7><span class="num" aria-hidden="true" data-astro-cid-5tl5wkb7>03</span><span class="body" data-astro-cid-5tl5wkb7><span class="ltitle" data-astro-cid-5tl5wkb7>Collect in order of volatility</span><span class="lsum" data-astro-cid-5tl5wkb7>Some evidence disappears the moment a host is touched. Collection order follows how long each source survives, not how easy it is to grab.</span><span class="meta mono" data-astro-cid-5tl5wkb7><span class="lv foundation" data-astro-cid-5tl5wkb7>FOUNDATION</span><span class="readmark" data-astro-cid-5tl5wkb7>✓ READ</span></span></span></a></li><li data-lesson="containment-costs-you-something" data-kind="foundation" data-text="containment costs you something isolating a host or blocking a channel stops damage and also tells the actor they have been seen. both choices are defensible, reflex is not." data-astro-cid-5tl5wkb7><a href="/learn/incident-response/containment-costs-you-something/" data-astro-cid-5tl5wkb7><span class="num" aria-hidden="true" data-astro-cid-5tl5wkb7>04</span><span class="body" data-astro-cid-5tl5wkb7><span class="ltitle" data-astro-cid-5tl5wkb7>Containment costs you something</span><span class="lsum" data-astro-cid-5tl5wkb7>Isolating a host or blocking a channel stops damage and also tells the actor they have been seen. Both choices are defensible, reflex is not.</span><span class="meta mono" data-astro-cid-5tl5wkb7><span class="lv foundation" data-astro-cid-5tl5wkb7>FOUNDATION</span><span class="readmark" data-astro-cid-5tl5wkb7>✓ READ</span></span></span></a></li><li data-lesson="hash-it-when-you-take-it" data-kind="foundation" data-text="hash it when you take it a copy is evidence only if you can show it has not changed since collection, which means hashing at the moment you take it and recording that somewhere else." data-astro-cid-5tl5wkb7><a href="/learn/incident-response/hash-it-when-you-take-it/" data-astro-cid-5tl5wkb7><span class="num" aria-hidden="true" data-astro-cid-5tl5wkb7>05</span><span class="body" data-astro-cid-5tl5wkb7><span class="ltitle" data-astro-cid-5tl5wkb7>Hash it when you take it</span><span class="lsum" data-astro-cid-5tl5wkb7>A copy is evidence only if you can show it has not changed since collection, which means hashing at the moment you take it and recording that somewhere else.</span><span class="meta mono" data-astro-cid-5tl5wkb7><span class="lv foundation" data-astro-cid-5tl5wkb7>FOUNDATION</span><span class="readmark" data-astro-cid-5tl5wkb7>✓ READ</span></span></span></a></li><li data-lesson="a-file-has-more-than-one-timestamp" data-kind="practitioner" data-text="a file has more than one timestamp created, modified, accessed and record-changed are set by different events, and a timeline argument has to say which one it rests on." data-astro-cid-5tl5wkb7><a href="/learn/incident-response/a-file-has-more-than-one-timestamp/" data-astro-cid-5tl5wkb7><span class="num" aria-hidden="true" data-astro-cid-5tl5wkb7>06</span><span class="body" data-astro-cid-5tl5wkb7><span class="ltitle" data-astro-cid-5tl5wkb7>A file has more than one timestamp</span><span class="lsum" data-astro-cid-5tl5wkb7>Created, modified, accessed and record-changed are set by different events, and a timeline argument has to say which one it rests on.</span><span class="meta mono" data-astro-cid-5tl5wkb7><span class="lv practitioner" data-astro-cid-5tl5wkb7>PRACTITIONER</span><span class="readmark" data-astro-cid-5tl5wkb7>✓ READ</span></span></span></a></li><li data-lesson="your-own-response-leaves-artifacts" data-kind="practitioner" data-text="your own response leaves artifacts your logons, your tooling and your collection agents write to the same places the intrusion did, and nothing labels them as yours." data-astro-cid-5tl5wkb7><a href="/learn/incident-response/your-own-response-leaves-artifacts/" data-astro-cid-5tl5wkb7><span class="num" aria-hidden="true" data-astro-cid-5tl5wkb7>07</span><span class="body" data-astro-cid-5tl5wkb7><span class="ltitle" data-astro-cid-5tl5wkb7>Your own response leaves artifacts</span><span class="lsum" data-astro-cid-5tl5wkb7>Your logons, your tooling and your collection agents write to the same places the intrusion did, and nothing labels them as yours.</span><span class="meta mono" data-astro-cid-5tl5wkb7><span class="lv practitioner" data-astro-cid-5tl5wkb7>PRACTITIONER</span><span class="readmark" data-astro-cid-5tl5wkb7>✓ READ</span></span></span></a></li><li data-lesson="a-clean-host-is-a-finding" data-kind="foundation" data-text="a clean host is a finding teams record the hosts where they found something. the ones checked and found clean are what turns a list of hits into a boundary." data-astro-cid-5tl5wkb7><a href="/learn/incident-response/a-clean-host-is-a-finding/" data-astro-cid-5tl5wkb7><span class="num" aria-hidden="true" data-astro-cid-5tl5wkb7>08</span><span class="body" data-astro-cid-5tl5wkb7><span class="ltitle" data-astro-cid-5tl5wkb7>A clean host is a finding</span><span class="lsum" data-astro-cid-5tl5wkb7>Teams record the hosts where they found something. The ones checked and found clean are what turns a list of hits into a boundary.</span><span class="meta mono" data-astro-cid-5tl5wkb7><span class="lv foundation" data-astro-cid-5tl5wkb7>FOUNDATION</span><span class="readmark" data-astro-cid-5tl5wkb7>✓ READ</span></span></span></a></li><li data-lesson="eradication-happens-all-at-once" data-kind="practitioner" data-text="eradication happens all at once removing footholds one at a time as you find them teaches the actor what you can see and gives them time to re-establish between removals." data-astro-cid-5tl5wkb7><a href="/learn/incident-response/eradication-happens-all-at-once/" data-astro-cid-5tl5wkb7><span class="num" aria-hidden="true" data-astro-cid-5tl5wkb7>09</span><span class="body" data-astro-cid-5tl5wkb7><span class="ltitle" data-astro-cid-5tl5wkb7>Eradication happens all at once</span><span class="lsum" data-astro-cid-5tl5wkb7>Removing footholds one at a time as you find them teaches the actor what you can see and gives them time to re-establish between removals.</span><span class="meta mono" data-astro-cid-5tl5wkb7><span class="lv practitioner" data-astro-cid-5tl5wkb7>PRACTITIONER</span><span class="readmark" data-astro-cid-5tl5wkb7>✓ READ</span></span></span></a></li><li data-lesson="reimaging-does-not-rotate-a-credential" data-kind="foundation" data-text="reimaging does not rotate a credential rebuilding a host removes the attacker's code and does nothing to the passwords, tokens, keys and certificates that were taken off it." data-astro-cid-5tl5wkb7><a href="/learn/incident-response/reimaging-does-not-rotate-a-credential/" data-astro-cid-5tl5wkb7><span class="num" aria-hidden="true" data-astro-cid-5tl5wkb7>10</span><span class="body" data-astro-cid-5tl5wkb7><span class="ltitle" data-astro-cid-5tl5wkb7>Reimaging does not rotate a credential</span><span class="lsum" data-astro-cid-5tl5wkb7>Rebuilding a host removes the attacker&#39;s code and does nothing to the passwords, tokens, keys and certificates that were taken off it.</span><span class="meta mono" data-astro-cid-5tl5wkb7><span class="lv foundation" data-astro-cid-5tl5wkb7>FOUNDATION</span><span class="readmark" data-astro-cid-5tl5wkb7>✓ READ</span></span></span></a></li></ol></section><section class="group" data-group aria-label="Lessons 11 to 20" data-astro-cid-5tl5wkb7><h2 class="mono" data-astro-cid-5tl5wkb7><span data-astro-cid-5tl5wkb7>11 – 20</span><span class="rule" data-astro-cid-5tl5wkb7></span><span data-group-read data-astro-cid-5tl5wkb7></span></h2><ol class="lessons" data-astro-cid-5tl5wkb7><li data-lesson="discuss-it-where-they-cannot-read-it" data-kind="foundation" data-text="discuss it where they cannot read it if the actor may hold a mailbox or a chat session, the response channel is part of the compromise until you have shown otherwise." data-astro-cid-5tl5wkb7><a href="/learn/incident-response/discuss-it-where-they-cannot-read-it/" data-astro-cid-5tl5wkb7><span class="num" aria-hidden="true" data-astro-cid-5tl5wkb7>11</span><span class="body" data-astro-cid-5tl5wkb7><span class="ltitle" data-astro-cid-5tl5wkb7>Discuss it where they cannot read it</span><span class="lsum" data-astro-cid-5tl5wkb7>If the actor may hold a mailbox or a chat session, the response channel is part of the compromise until you have shown otherwise.</span><span class="meta mono" data-astro-cid-5tl5wkb7><span class="lv foundation" data-astro-cid-5tl5wkb7>FOUNDATION</span><span class="readmark" data-astro-cid-5tl5wkb7>✓ READ</span></span></span></a></li><li data-lesson="stop-the-logs-expiring-on-day-one" data-kind="foundation" data-text="stop the logs expiring on day one retention keeps deleting while you investigate. export or hold the sources you may need before you know which ones you need." data-astro-cid-5tl5wkb7><a href="/learn/incident-response/stop-the-logs-expiring-on-day-one/" data-astro-cid-5tl5wkb7><span class="num" aria-hidden="true" data-astro-cid-5tl5wkb7>12</span><span class="body" data-astro-cid-5tl5wkb7><span class="ltitle" data-astro-cid-5tl5wkb7>Stop the logs expiring on day one</span><span class="lsum" data-astro-cid-5tl5wkb7>Retention keeps deleting while you investigate. Export or hold the sources you may need before you know which ones you need.</span><span class="meta mono" data-astro-cid-5tl5wkb7><span class="lv foundation" data-astro-cid-5tl5wkb7>FOUNDATION</span><span class="readmark" data-astro-cid-5tl5wkb7>✓ READ</span></span></span></a></li><li data-lesson="a-file-on-disk-is-not-a-file-that-ran" data-kind="foundation" data-text="a file on disk is not a file that ran presence and execution are separate claims with separate evidence. reports that blur them overstate what happened or miss it." data-astro-cid-5tl5wkb7><a href="/learn/incident-response/a-file-on-disk-is-not-a-file-that-ran/" data-astro-cid-5tl5wkb7><span class="num" aria-hidden="true" data-astro-cid-5tl5wkb7>13</span><span class="body" data-astro-cid-5tl5wkb7><span class="ltitle" data-astro-cid-5tl5wkb7>A file on disk is not a file that ran</span><span class="lsum" data-astro-cid-5tl5wkb7>Presence and execution are separate claims with separate evidence. Reports that blur them overstate what happened or miss it.</span><span class="meta mono" data-astro-cid-5tl5wkb7><span class="lv foundation" data-astro-cid-5tl5wkb7>FOUNDATION</span><span class="readmark" data-astro-cid-5tl5wkb7>✓ READ</span></span></span></a></li><li data-lesson="every-timeline-row-needs-a-source" data-kind="foundation" data-text="every timeline row needs a source a timeline mixes things you observed with things you concluded. unless each row says which it is, readers will treat both as fact." data-astro-cid-5tl5wkb7><a href="/learn/incident-response/every-timeline-row-needs-a-source/" data-astro-cid-5tl5wkb7><span class="num" aria-hidden="true" data-astro-cid-5tl5wkb7>14</span><span class="body" data-astro-cid-5tl5wkb7><span class="ltitle" data-astro-cid-5tl5wkb7>Every timeline row needs a source</span><span class="lsum" data-astro-cid-5tl5wkb7>A timeline mixes things you observed with things you concluded. Unless each row says which it is, readers will treat both as fact.</span><span class="meta mono" data-astro-cid-5tl5wkb7><span class="lv foundation" data-astro-cid-5tl5wkb7>FOUNDATION</span><span class="readmark" data-astro-cid-5tl5wkb7>✓ READ</span></span></span></a></li><li data-lesson="a-remote-logon-leaves-two-records" data-kind="practitioner" data-text="a remote logon leaves two records the machine that was reached records the logon. the machine it came from keeps different traces, and those point to the next host to check." data-astro-cid-5tl5wkb7><a href="/learn/incident-response/a-remote-logon-leaves-two-records/" data-astro-cid-5tl5wkb7><span class="num" aria-hidden="true" data-astro-cid-5tl5wkb7>15</span><span class="body" data-astro-cid-5tl5wkb7><span class="ltitle" data-astro-cid-5tl5wkb7>A remote logon leaves two records</span><span class="lsum" data-astro-cid-5tl5wkb7>The machine that was reached records the logon. The machine it came from keeps different traces, and those point to the next host to check.</span><span class="meta mono" data-astro-cid-5tl5wkb7><span class="lv practitioner" data-astro-cid-5tl5wkb7>PRACTITIONER</span><span class="readmark" data-astro-cid-5tl5wkb7>✓ READ</span></span></span></a></li><li data-lesson="a-deleted-file-can-leave-its-name-behind" data-kind="practitioner" data-text="a deleted file can leave its name behind deleting a file removes the easy way to reach it. the file system may still hold a record of its name and the time it went." data-astro-cid-5tl5wkb7><a href="/learn/incident-response/a-deleted-file-can-leave-its-name-behind/" data-astro-cid-5tl5wkb7><span class="num" aria-hidden="true" data-astro-cid-5tl5wkb7>16</span><span class="body" data-astro-cid-5tl5wkb7><span class="ltitle" data-astro-cid-5tl5wkb7>A deleted file can leave its name behind</span><span class="lsum" data-astro-cid-5tl5wkb7>Deleting a file removes the easy way to reach it. The file system may still hold a record of its name and the time it went.</span><span class="meta mono" data-astro-cid-5tl5wkb7><span class="lv practitioner" data-astro-cid-5tl5wkb7>PRACTITIONER</span><span class="readmark" data-astro-cid-5tl5wkb7>✓ READ</span></span></span></a></li><li data-lesson="no-evidence-of-theft-needs-a-log-that-would-show-it" data-kind="practitioner" data-text="no evidence of theft needs a log that would show it the phrase is true whenever nobody recorded outbound data. it only means something when you name the log that would have caught it." data-astro-cid-5tl5wkb7><a href="/learn/incident-response/no-evidence-of-theft-needs-a-log-that-would-show-it/" data-astro-cid-5tl5wkb7><span class="num" aria-hidden="true" data-astro-cid-5tl5wkb7>17</span><span class="body" data-astro-cid-5tl5wkb7><span class="ltitle" data-astro-cid-5tl5wkb7>No evidence of theft needs a log that would show it</span><span class="lsum" data-astro-cid-5tl5wkb7>The phrase is true whenever nobody recorded outbound data. It only means something when you name the log that would have caught it.</span><span class="meta mono" data-astro-cid-5tl5wkb7><span class="lv practitioner" data-astro-cid-5tl5wkb7>PRACTITIONER</span><span class="readmark" data-astro-cid-5tl5wkb7>✓ READ</span></span></span></a></li><li data-lesson="every-containment-step-needs-an-undo" data-kind="foundation" data-text="every containment step needs an undo emergency blocks and disabled accounts outlive the incident unless each one is written down with an owner and a condition for removing it." data-astro-cid-5tl5wkb7><a href="/learn/incident-response/every-containment-step-needs-an-undo/" data-astro-cid-5tl5wkb7><span class="num" aria-hidden="true" data-astro-cid-5tl5wkb7>18</span><span class="body" data-astro-cid-5tl5wkb7><span class="ltitle" data-astro-cid-5tl5wkb7>Every containment step needs an undo</span><span class="lsum" data-astro-cid-5tl5wkb7>Emergency blocks and disabled accounts outlive the incident unless each one is written down with an owner and a condition for removing it.</span><span class="meta mono" data-astro-cid-5tl5wkb7><span class="lv foundation" data-astro-cid-5tl5wkb7>FOUNDATION</span><span class="readmark" data-astro-cid-5tl5wkb7>✓ READ</span></span></span></a></li><li data-lesson="a-backup-can-contain-the-intruder" data-kind="practitioner" data-text="a backup can contain the intruder a backup is a copy of the system on a date. if the actor was already there on that date, restoring it brings them back." data-astro-cid-5tl5wkb7><a href="/learn/incident-response/a-backup-can-contain-the-intruder/" data-astro-cid-5tl5wkb7><span class="num" aria-hidden="true" data-astro-cid-5tl5wkb7>19</span><span class="body" data-astro-cid-5tl5wkb7><span class="ltitle" data-astro-cid-5tl5wkb7>A backup can contain the intruder</span><span class="lsum" data-astro-cid-5tl5wkb7>A backup is a copy of the system on a date. If the actor was already there on that date, restoring it brings them back.</span><span class="meta mono" data-astro-cid-5tl5wkb7><span class="lv practitioner" data-astro-cid-5tl5wkb7>PRACTITIONER</span><span class="readmark" data-astro-cid-5tl5wkb7>✓ READ</span></span></span></a></li><li data-lesson="an-incident-needs-a-closing-condition" data-kind="foundation" data-text="an incident needs a closing condition incidents tend to end when people get tired. agree early on what has to be true, then keep watching for the specific things that would reopen it." data-astro-cid-5tl5wkb7><a href="/learn/incident-response/an-incident-needs-a-closing-condition/" data-astro-cid-5tl5wkb7><span class="num" aria-hidden="true" data-astro-cid-5tl5wkb7>20</span><span class="body" data-astro-cid-5tl5wkb7><span class="ltitle" data-astro-cid-5tl5wkb7>An incident needs a closing condition</span><span class="lsum" data-astro-cid-5tl5wkb7>Incidents tend to end when people get tired. Agree early on what has to be true, then keep watching for the specific things that would reopen it.</span><span class="meta mono" data-astro-cid-5tl5wkb7><span class="lv foundation" data-astro-cid-5tl5wkb7>FOUNDATION</span><span class="readmark" data-astro-cid-5tl5wkb7>✓ READ</span></span></span></a></li></ol></section><p class="none" data-none hidden data-astro-cid-5tl5wkb7>No lesson here matches that. Clear the search or the filters.</p></div></div><section class="page dark-wrap" data-astro-cid-5tl5wkb7><h2 class="mono" data-astro-cid-5tl5wkb7><span data-astro-cid-5tl5wkb7>30 STILL DARK</span><span class="rule" data-astro-cid-5tl5wkb7></span></h2><ul class="slots mono" aria-hidden="true" data-astro-cid-5tl5wkb7><li data-astro-cid-5tl5wkb7>21</li><li data-astro-cid-5tl5wkb7>22</li><li data-astro-cid-5tl5wkb7>23</li><li data-astro-cid-5tl5wkb7>24</li><li data-astro-cid-5tl5wkb7>25</li><li data-astro-cid-5tl5wkb7>26</li><li data-astro-cid-5tl5wkb7>27</li><li data-astro-cid-5tl5wkb7>28</li><li data-astro-cid-5tl5wkb7>29</li><li data-astro-cid-5tl5wkb7>30</li><li data-astro-cid-5tl5wkb7>31</li><li data-astro-cid-5tl5wkb7>32</li><li data-astro-cid-5tl5wkb7>33</li><li data-astro-cid-5tl5wkb7>34</li><li data-astro-cid-5tl5wkb7>35</li><li data-astro-cid-5tl5wkb7>36</li><li data-astro-cid-5tl5wkb7>37</li><li data-astro-cid-5tl5wkb7>38</li><li data-astro-cid-5tl5wkb7>39</li><li data-astro-cid-5tl5wkb7>40</li><li data-astro-cid-5tl5wkb7>41</li><li data-astro-cid-5tl5wkb7>42</li><li data-astro-cid-5tl5wkb7>43</li><li data-astro-cid-5tl5wkb7>44</li><li data-astro-cid-5tl5wkb7>45</li><li data-astro-cid-5tl5wkb7>46</li><li data-astro-cid-5tl5wkb7>47</li><li data-astro-cid-5tl5wkb7>48</li><li data-astro-cid-5tl5wkb7>49</li><li data-astro-cid-5tl5wkb7>50</li></ul></section><section class="page practice-wrap" id="practice" aria-label="Ranges for Incident Response" data-astro-cid-5tl5wkb7><h2 class="mono" data-astro-cid-5tl5wkb7><span data-astro-cid-5tl5wkb7>PRACTICE IT · THE RANGE</span><span class="rule" data-astro-cid-5tl5wkb7></span></h2><ul class="practice" data-astro-cid-5tl5wkb7><li data-astro-cid-5tl5wkb7><a href="/range/seven-am/" data-astro-cid-5tl5wkb7><span class="mono lvl" data-astro-cid-5tl5wkb7>Recruit</span><span class="rname" data-astro-cid-5tl5wkb7>Seven A.M.</span><span class="rblurb" data-astro-cid-5tl5wkb7>A ransom note in every folder of the Finance share, and the files are still changing. Nobody senior is in yet.</span><span class="mono enter" data-astro-cid-5tl5wkb7>RUN IT →</span></a></li></ul></section><nav class="page others" aria-label="Other domains" data-astro-cid-5tl5wkb7><div class="pn" data-astro-cid-5tl5wkb7><a href="/learn/identity/" data-astro-cid-5tl5wkb7><span class="mono" data-astro-cid-5tl5wkb7>← PREVIOUS DOMAIN</span><span class="pn-name" data-astro-cid-5tl5wkb7>Identity and Access</span></a><a class="r" href="/learn/networking/" data-astro-cid-5tl5wkb7><span class="mono" data-astro-cid-5tl5wkb7>NEXT DOMAIN →</span><span class="pn-name" data-astro-cid-5tl5wkb7>Networking Foundations</span></a></div><ul class="dlist" data-astro-cid-5tl5wkb7><li data-astro-cid-5tl5wkb7><a href="/learn/detection/" data-astro-cid-5tl5wkb7><span class="mono" data-astro-cid-5tl5wkb7>01</span><span class="dname" data-astro-cid-5tl5wkb7>Detection Engineering</span><span class="mono dcount" data-astro-cid-5tl5wkb7>50/50</span><span class="dbar" data-astro-cid-5tl5wkb7><i style="width:100%" data-astro-cid-5tl5wkb7></i></span></a></li><li data-astro-cid-5tl5wkb7><a href="/learn/identity/" data-astro-cid-5tl5wkb7><span class="mono" data-astro-cid-5tl5wkb7>02</span><span class="dname" data-astro-cid-5tl5wkb7>Identity and Access</span><span class="mono dcount" data-astro-cid-5tl5wkb7>50/50</span><span class="dbar" data-astro-cid-5tl5wkb7><i style="width:100%" data-astro-cid-5tl5wkb7></i></span></a></li><li data-astro-cid-5tl5wkb7><a href="/learn/incident-response/" aria-current="page" data-astro-cid-5tl5wkb7><span class="mono" data-astro-cid-5tl5wkb7>03</span><span class="dname" data-astro-cid-5tl5wkb7>Incident Response</span><span class="mono dcount" data-astro-cid-5tl5wkb7>20/50</span><span class="dbar" data-astro-cid-5tl5wkb7><i style="width:40%" data-astro-cid-5tl5wkb7></i></span></a></li><li data-astro-cid-5tl5wkb7><a href="/learn/networking/" data-astro-cid-5tl5wkb7><span class="mono" data-astro-cid-5tl5wkb7>04</span><span class="dname" data-astro-cid-5tl5wkb7>Networking Foundations</span><span class="mono dcount" data-astro-cid-5tl5wkb7>0/50</span><span class="dbar" data-astro-cid-5tl5wkb7><i style="width:0%" data-astro-cid-5tl5wkb7></i></span></a></li><li data-astro-cid-5tl5wkb7><a href="/learn/windows/" data-astro-cid-5tl5wkb7><span class="mono" data-astro-cid-5tl5wkb7>05</span><span class="dname" data-astro-cid-5tl5wkb7>Windows Security</span><span class="mono dcount" data-astro-cid-5tl5wkb7>0/50</span><span class="dbar" data-astro-cid-5tl5wkb7><i style="width:0%" data-astro-cid-5tl5wkb7></i></span></a></li><li data-astro-cid-5tl5wkb7><a href="/learn/linux/" data-astro-cid-5tl5wkb7><span class="mono" data-astro-cid-5tl5wkb7>06</span><span class="dname" data-astro-cid-5tl5wkb7>Linux Security</span><span class="mono dcount" data-astro-cid-5tl5wkb7>0/50</span><span class="dbar" data-astro-cid-5tl5wkb7><i style="width:0%" data-astro-cid-5tl5wkb7></i></span></a></li><li data-astro-cid-5tl5wkb7><a href="/learn/cloud/" data-astro-cid-5tl5wkb7><span class="mono" data-astro-cid-5tl5wkb7>07</span><span class="dname" data-astro-cid-5tl5wkb7>Cloud Security</span><span class="mono dcount" data-astro-cid-5tl5wkb7>0/50</span><span class="dbar" data-astro-cid-5tl5wkb7><i style="width:0%" data-astro-cid-5tl5wkb7></i></span></a></li><li data-astro-cid-5tl5wkb7><a href="/learn/appsec/" data-astro-cid-5tl5wkb7><span class="mono" data-astro-cid-5tl5wkb7>08</span><span class="dname" data-astro-cid-5tl5wkb7>Application Security</span><span class="mono dcount" data-astro-cid-5tl5wkb7>0/50</span><span class="dbar" data-astro-cid-5tl5wkb7><i style="width:0%" data-astro-cid-5tl5wkb7></i></span></a></li><li data-astro-cid-5tl5wkb7><a href="/learn/crypto/" data-astro-cid-5tl5wkb7><span class="mono" data-astro-cid-5tl5wkb7>09</span><span class="dname" data-astro-cid-5tl5wkb7>Cryptography in Practice</span><span class="mono dcount" data-astro-cid-5tl5wkb7>0/50</span><span class="dbar" data-astro-cid-5tl5wkb7><i style="width:0%" data-astro-cid-5tl5wkb7></i></span></a></li><li data-astro-cid-5tl5wkb7><a href="/learn/threat-intel/" data-astro-cid-5tl5wkb7><span class="mono" data-astro-cid-5tl5wkb7>10</span><span class="dname" data-astro-cid-5tl5wkb7>Threat Intelligence</span><span class="mono dcount" data-astro-cid-5tl5wkb7>0/50</span><span class="dbar" data-astro-cid-5tl5wkb7><i style="width:0%" data-astro-cid-5tl5wkb7></i></span></a></li></ul></nav><script>(function(){const domainSlug = "incident-response";
+const lessons = [{"n":"01","id":"declaring-an-incident-is-a-decision","title":"Declaring an incident is a decision","href":"/learn/incident-response/declaring-an-incident-is-a-decision/"},{"n":"02","id":"the-first-question-is-how-many-hosts","title":"The first question is how many hosts","href":"/learn/incident-response/the-first-question-is-how-many-hosts/"},{"n":"03","id":"collect-in-order-of-volatility","title":"Collect in order of volatility","href":"/learn/incident-response/collect-in-order-of-volatility/"},{"n":"04","id":"containment-costs-you-something","title":"Containment costs you something","href":"/learn/incident-response/containment-costs-you-something/"},{"n":"05","id":"hash-it-when-you-take-it","title":"Hash it when you take it","href":"/learn/incident-response/hash-it-when-you-take-it/"},{"n":"06","id":"a-file-has-more-than-one-timestamp","title":"A file has more than one timestamp","href":"/learn/incident-response/a-file-has-more-than-one-timestamp/"},{"n":"07","id":"your-own-response-leaves-artifacts","title":"Your own response leaves artifacts","href":"/learn/incident-response/your-own-response-leaves-artifacts/"},{"n":"08","id":"a-clean-host-is-a-finding","title":"A clean host is a finding","href":"/learn/incident-response/a-clean-host-is-a-finding/"},{"n":"09","id":"eradication-happens-all-at-once","title":"Eradication happens all at once","href":"/learn/incident-response/eradication-happens-all-at-once/"},{"n":"10","id":"reimaging-does-not-rotate-a-credential","title":"Reimaging does not rotate a credential","href":"/learn/incident-response/reimaging-does-not-rotate-a-credential/"},{"n":"11","id":"discuss-it-where-they-cannot-read-it","title":"Discuss it where they cannot read it","href":"/learn/incident-response/discuss-it-where-they-cannot-read-it/"},{"n":"12","id":"stop-the-logs-expiring-on-day-one","title":"Stop the logs expiring on day one","href":"/learn/incident-response/stop-the-logs-expiring-on-day-one/"},{"n":"13","id":"a-file-on-disk-is-not-a-file-that-ran","title":"A file on disk is not a file that ran","href":"/learn/incident-response/a-file-on-disk-is-not-a-file-that-ran/"},{"n":"14","id":"every-timeline-row-needs-a-source","title":"Every timeline row needs a source","href":"/learn/incident-response/every-timeline-row-needs-a-source/"},{"n":"15","id":"a-remote-logon-leaves-two-records","title":"A remote logon leaves two records","href":"/learn/incident-response/a-remote-logon-leaves-two-records/"},{"n":"16","id":"a-deleted-file-can-leave-its-name-behind","title":"A deleted file can leave its name behind","href":"/learn/incident-response/a-deleted-file-can-leave-its-name-behind/"},{"n":"17","id":"no-evidence-of-theft-needs-a-log-that-would-show-it","title":"No evidence of theft needs a log that would show it","href":"/learn/incident-response/no-evidence-of-theft-needs-a-log-that-would-show-it/"},{"n":"18","id":"every-containment-step-needs-an-undo","title":"Every containment step needs an undo","href":"/learn/incident-response/every-containment-step-needs-an-undo/"},{"n":"19","id":"a-backup-can-contain-the-intruder","title":"A backup can contain the intruder","href":"/learn/incident-response/a-backup-can-contain-the-intruder/"},{"n":"20","id":"an-incident-needs-a-closing-condition","title":"An incident needs a closing condition","href":"/learn/incident-response/an-incident-needs-a-closing-condition/"}];
+const total = 50;
+
+    (function () {
+      /* Per-reader progress, kept in this browser and nowhere else. No account,
+         no server, nothing leaving the machine. */
+      var KEY = "ci:learn:read";
+      function load() {
+        try {
+          return JSON.parse(localStorage.getItem(KEY) || "{}") || {};
+        } catch (e) {
+          return {};
+        }
+      }
+      var read = load();
+      function seen(l) { return !!read[domainSlug + "/" + l.id]; }
+      function nextIndex() {
+        for (var i = 0; i < lessons.length; i++) if (!seen(lessons[i])) return i;
+        return -1;
+      }
+
+      var $ = function (s) { return document.querySelector(s); };
+      var $$ = function (s) { return [].slice.call(document.querySelectorAll(s)); };
+
+      var items = $$("[data-lesson]");
+      var ticks = $$("[data-tick]");
+      var groups = $$("[data-group]");
+      var q = $("[data-q]");
+      var shown = $("[data-shown]");
+      var none = $("[data-none]");
+      var chips = $$("[data-level]");
+      var unreadBtn = $("[data-unread]");
+      var level = "all";
+      var unreadOnly = false;
+
+      function paint() {
+        var n = 0;
+        lessons.forEach(function (l, i) {
+          var s = seen(l);
+          if (s) n++;
+          if (items[i]) items[i].classList.toggle("is-read", s);
+          if (ticks[i]) ticks[i].classList.toggle("read", s);
+        });
+        groups.forEach(function (g) {
+          var all = g.querySelectorAll("[data-lesson]").length;
+          var got = g.querySelectorAll("[data-lesson].is-read").length;
+          g.querySelector("[data-group-read]").textContent = got ? got + "/" + all + " READ" : "";
+        });
+
+        var line = $("[data-yours]");
+        line.hidden = n === 0;
+        $("[data-yours-count]").textContent =
+          "YOU HAVE READ " + n + " OF " + lessons.length + " PUBLISHED";
+
+        var go = $("[data-go]");
+        if (go) {
+          var k = nextIndex();
+          var l = lessons[k < 0 ? 0 : k];
+          go.href = l.href;
+          $("[data-go-label]").textContent =
+            k < 0 ? "ALL READ · START AGAIN" : n ? "CONTINUE AT " + l.n : "START AT " + l.n;
+          $("[data-go-title]").textContent = l.title;
+        }
+      }
+
+      function filter() {
+        var term = q ? q.value.trim().toLowerCase() : "";
+        var n = 0;
+        items.forEach(function (li) {
+          var ok =
+            (level === "all" || li.getAttribute("data-kind") === level) &&
+            (!unreadOnly || !li.classList.contains("is-read")) &&
+            (!term || li.getAttribute("data-text").indexOf(term) >= 0);
+          li.hidden = !ok;
+          if (ok) n++;
+        });
+        groups.forEach(function (g) {
+          g.hidden = !g.querySelector("[data-lesson]:not([hidden])");
+        });
+        if (shown) shown.textContent = n + (n === 1 ? " LESSON" : " LESSONS");
+        if (none) none.hidden = n > 0;
+      }
+
+      if (q) q.addEventListener("input", filter);
+      chips.forEach(function (c) {
+        c.addEventListener("click", function () {
+          level = c.getAttribute("data-level");
+          chips.forEach(function (o) { o.setAttribute("aria-pressed", String(o === c)); });
+          filter();
+        });
+      });
+      if (unreadBtn) {
+        unreadBtn.addEventListener("click", function () {
+          unreadOnly = !unreadOnly;
+          unreadBtn.setAttribute("aria-pressed", String(unreadOnly));
+          filter();
+        });
+      }
+      $("[data-yours-reset]").addEventListener("click", function () {
+        Object.keys(read).forEach(function (k) {
+          if (k.indexOf(domainSlug + "/") === 0) delete read[k];
+        });
+        try { localStorage.setItem(KEY, JSON.stringify(read)); } catch (e) {}
+        paint();
+        filter();
+        draw();
+      });
+
+      var bar = $(".bar");
+      function barHeight() {
+        if (bar) {
+          document.documentElement.style.setProperty(
+            "--bar-h", Math.round(bar.getBoundingClientRect().height) + "px");
+        }
+      }
+
+      /* ── the constellation ──────────────────────────────────────────
+         The same stars as the domain map, laid out as one spiral in reading
+         order: 01 at the heart, each new piece further out, the unwritten
+         ones dark around the rim. Canvas is decoration plus a pointer target;
+         every destination is also a real link in the list below. */
+      var sky = $("[data-sky]");
+      var cv = $("[data-field]");
+      var ctx = cv.getContext("2d");
+      var tip = $("[data-tip]");
+      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var W = 0, H = 0, R = 0, yaw = 0.6, t = 0, hover = -1, pts = [];
+      var T0 = Math.PI * 1.5, T1 = Math.PI * 6.4, TILT = 0.6;
+
+      var stars = [];
+      for (var i = 0; i < total; i++) {
+        var th = Math.sqrt(T0 * T0 + ((T1 * T1 - T0 * T0) * i) / (total - 1));
+        stars.push({ a: th, r: th / T1, y: Math.sin(i * 12.9898) * 0.025, tw: i * 1.7 });
+      }
+
+      var glow = document.createElement("canvas");
+      glow.width = glow.height = 64;
+      (function () {
+        var g = glow.getContext("2d");
+        var gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+        gr.addColorStop(0, "rgba(148,188,227,0.85)");
+        gr.addColorStop(0.3, "rgba(148,188,227,0.32)");
+        gr.addColorStop(0.65, "rgba(148,188,227,0.08)");
+        gr.addColorStop(1, "rgba(148,188,227,0)");
+        g.fillStyle = gr;
+        g.fillRect(0, 0, 64, 64);
+      })();
+
+      function size() {
+        barHeight();
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = cv.clientWidth;
+        H = cv.clientHeight;
+        cv.width = W * dpr;
+        cv.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        R = Math.min(W / 2 - 24, (H / 2 - 30) / TILT) * 0.96;
+      }
+
+      function place() {
+        pts = stars.map(function (s) {
+          var x = Math.cos(s.a + yaw) * s.r;
+          var z = Math.sin(s.a + yaw) * s.r;
+          var k = 1 + z * 0.14;
+          return { x: W / 2 + x * R * k, y: H / 2 - 8 + (z * TILT + s.y) * R * k, k: k };
+        });
+      }
+
+      function draw() {
+        if (!W) return;
+        place();
+        ctx.clearRect(0, 0, W, H);
+        var lit = lessons.length;
+
+        /* orbit guides */
+        ctx.strokeStyle = "#2c455d";
+        ctx.lineWidth = 1;
+        [0.45, 0.75, 1.08].forEach(function (r) {
+          ctx.globalAlpha = 0.28;
+          ctx.beginPath();
+          ctx.ellipse(W / 2, H / 2 - 8, R * r, R * r * TILT, 0, 0, 6.283);
+          ctx.stroke();
+        });
+
+        /* the path */
+        for (var i = 1; i < total; i++) {
+          var a = pts[i - 1], b = pts[i], on = i < lit;
+          ctx.strokeStyle = on ? "#5980a6" : "#2c455d";
+          ctx.globalAlpha = on ? 0.65 : 0.45;
+          ctx.setLineDash(on ? [] : [2, 5]);
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
+        ctx.setLineDash([]);
+
+        var nx = nextIndex();
+        for (var j = 0; j < total; j++) {
+          var p = pts[j];
+          if (j >= lit) {
+            ctx.globalAlpha = 0.5;
+            ctx.fillStyle = "#5980a6";
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 1.7 * p.k, 0, 6.283);
+            ctx.fill();
+            continue;
+          }
+          var hot = j === hover;
+          var tw = reduced ? 1 : 0.88 + Math.sin(t * 1.4 + stars[j].tw) * 0.12;
+          var rad = (hot ? 7 : 4.4) * p.k;
+          var hr = rad * 4.6;
+          ctx.globalCompositeOperation = "lighter";
+          ctx.globalAlpha = (hot ? 0.8 : 0.45) * tw;
+          ctx.drawImage(glow, p.x - hr, p.y - hr, hr * 2, hr * 2);
+          ctx.globalCompositeOperation = "source-over";
+          ctx.globalAlpha = tw;
+          ctx.fillStyle = "#94bce3";
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, rad, 0, 6.283);
+          ctx.fill();
+          ctx.fillStyle = "#e9edf1";
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, rad * 0.42, 0, 6.283);
+          ctx.fill();
+
+          if (seen(lessons[j])) {
+            ctx.strokeStyle = "#e9edf1";
+            ctx.globalAlpha = 0.6;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, rad + 3.5, 0, 6.283);
+            ctx.stroke();
+          }
+          if (j === nx) {
+            var pulse = reduced ? 0 : (t * 0.7) % 1;
+            ctx.strokeStyle = "#94bce3";
+            ctx.globalAlpha = 0.8 * (1 - pulse);
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, rad + 5 + pulse * 14, 0, 6.283);
+            ctx.stroke();
+          }
+
+          ctx.font = "10px ui-monospace, Consolas, monospace";
+          ctx.textAlign = "center";
+          ctx.fillStyle = "#e9edf1";
+          ctx.globalAlpha = hot || j === nx || j === 0 ? 0.95 : 0.4;
+          if ((W > 520 && lit <= 25) || (j + 1) % 5 === 0 || j === 0 || hot || j === nx) {
+            ctx.fillText(lessons[j].n, p.x, p.y - rad - 8);
+          }
+        }
+        ctx.globalAlpha = 1;
+        if (hover >= 0) moveTip();
+      }
+
+      function moveTip() {
+        var p = pts[hover];
+        var w = tip.offsetWidth, h = tip.offsetHeight;
+        var x = Math.max(8, Math.min(W - w - 8, p.x - w / 2));
+        var y = p.y + 20;
+        if (y + h > H - 8) y = p.y - h - 24;
+        tip.style.transform = "translate(" + Math.round(x) + "px," + Math.round(y) + "px)";
+      }
+
+      function show(i) {
+        if (i === hover) return;
+        hover = i;
+        cv.style.cursor = i >= 0 ? "pointer" : "default";
+        if (i >= 0) {
+          $("[data-tip-n]").textContent = "LESSON " + lessons[i].n + (seen(lessons[i]) ? " · READ" : "");
+          $("[data-tip-title]").textContent = lessons[i].title;
+          tip.href = lessons[i].href;
+          tip.hidden = false;
+        } else {
+          tip.hidden = true;
+        }
+        draw();
+      }
+
+      function pick(e) {
+        var r = cv.getBoundingClientRect();
+        var mx = e.clientX - r.left, my = e.clientY - r.top;
+        var best = -1, d2 = 24 * 24;
+        for (var i = 0; i < lessons.length; i++) {
+          var dx = pts[i].x - mx, dy = pts[i].y - my;
+          var d = dx * dx + dy * dy;
+          if (d < d2) { d2 = d; best = i; }
+        }
+        return best;
+      }
+
+      cv.addEventListener("pointermove", function (e) {
+        if (e.pointerType === "mouse") show(pick(e));
+      });
+      sky.addEventListener("pointerleave", function (e) {
+        if (e.pointerType === "mouse") show(-1);
+      });
+      /* A finger has no hover, so the first tap names the star and the second
+         opens it. A mouse has already read the name by the time it clicks. */
+      var armed = -1;
+      cv.addEventListener("pointerup", function (e) {
+        var i = pick(e);
+        if (i < 0) { armed = -1; show(-1); return; }
+        if (e.pointerType === "mouse" || armed === i) {
+          window.location.href = lessons[i].href;
+          return;
+        }
+        armed = i;
+        show(i);
+      });
+
+      var visible = true, last = 0, running = false;
+      function frame(now) {
+        if (!visible) { running = false; return; }
+        var dt = Math.min(48, now - (last || now));
+        last = now;
+        t += dt / 1000;
+        if (hover < 0) yaw += dt * 0.000045;
+        draw();
+        requestAnimationFrame(frame);
+      }
+      function run() {
+        if (reduced || running) return;
+        running = true;
+        last = 0;
+        requestAnimationFrame(frame);
+      }
+
+      size();
+      paint();
+      draw(); // a first frame that does not wait for rAF
+      window.addEventListener("resize", function () { size(); draw(); });
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (es) {
+          visible = es[0].isIntersecting;
+          if (visible) run();
+        }).observe(sky);
+      }
+      run();
+
+      /* Coming back with the back button restores the page from memory, with
+         the progress it had before the lesson was opened. */
+      window.addEventListener("pageshow", function (e) {
+        if (!e.persisted) return;
+        read = load();
+        paint();
+        filter();
+        draw();
+      });
+    })();
+  })();</script></main><footer class="foot" data-astro-cid-b5rvqjkb><div class="page" data-astro-cid-b5rvqjkb><div class="foot-grid" data-astro-cid-b5rvqjkb><div data-astro-cid-b5rvqjkb><div class="label" data-astro-cid-b5rvqjkb>CYBERNETIC INTERN</div><p class="tagline" data-astro-cid-b5rvqjkb>Security writing from someone who does the work. Incidents, vulnerabilities and defenses: explained plainly first, then in technical depth, with every claim cited to a primary source.</p></div><div class="links mono" data-astro-cid-b5rvqjkb><a href="/" data-astro-cid-b5rvqjkb>Portfolio</a><a href="/blog/" data-astro-cid-b5rvqjkb>All posts</a><a href="/blog/rss.xml" data-astro-cid-b5rvqjkb>RSS</a><a href="https://www.linkedin.com/in/shrey-lipare/" rel="me noopener" target="_blank" data-astro-cid-b5rvqjkb>LinkedIn</a></div></div><div class="colophon mono" data-astro-cid-b5rvqjkb>SHREYAS LIPARE · GCIH · CEH MASTER · © 2027</div></div></footer></body></html>
